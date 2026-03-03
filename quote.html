@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Get a Quote | Mok Transport Services</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Icons & CSS -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- jQuery (Required for Select2) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Select2 -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <style>
+        body {
+            background: #f4f6f9;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.65),
+                    rgba(0, 0, 0, 0.65)),
+                url('images/delivering_cargo.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 110px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .quote-wrapper {
+            margin-top: 60px;
+        }
+
+        .quote-card {
+            padding: 40px;
+        }
+
+        .shipment-type-btn {
+            width: 100%;
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .flag-img {
+            width: 25px;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        .select2-container {
+            width: 100% !important;
+        }
+
+        #deliveryEstimate {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-wrapper">
+            <a href="index.html" class="brand-logo">
+                <img src="images/mok-logo.png" alt="Mok Transports Logo">
+            </a>
+
+        </div>
+    </nav>
+
+    <!-- HERO -->
+   <section class="hero-container hero-quote">
+    <div class="hero-content center-align">
+        <h3 class="white-text">Request a Shipment Quote</h3>
+        <h5 class="white-text">Domestic and International Logistics Solutions</h5>
+    </div>
+</section>
+
+    <!-- QUOTE SECTION -->
+    <div class="container quote-wrapper">
+        <div class="card quote-card z-depth-3">
+
+            <h5 class="center-align blue-text text-darken-3">
+                Select Shipment Type
+            </h5>
+
+            <div class="row" style="margin-top:30px;">
+                <div class="col s12 m6">
+                    <button class="btn blue darken-3 shipment-type-btn" onclick="showInternational()">
+                        International Shipment
+                    </button>
+                </div>
+
+                <div class="col s12 m6">
+                    <button class="btn grey darken-1 shipment-type-btn" onclick="showDomestic()">
+                        Domestic Shipment
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= INTERNATIONAL ================= -->
+            <div id="internationalForm" class="hidden" style="margin-top:40px;">
+
+                <h6 class="blue-text text-darken-2">
+                    International Shipment Details
+                </h6>
+
+                <div class="row">
+
+                    <div class="col s12 m6">
+                        <label class="active">From Country</label>
+                        <p>
+                            <img src="https://flagcdn.com/w20/za.png" class="flag-img">
+                            South Africa
+                        </p>
+                    </div>
+
+                    <div class="col s12 m6">
+                        <label>To Country</label>
+                        <select id="countrySelect">
+                            <option value="">Select Destination Country</option>
+                            <option>Botswana</option>
+                            <option>Namibia</option>
+                            <option>Zimbabwe</option>
+                            <option>Mozambique</option>
+                            <option>Zambia</option>
+                            <option>United Kingdom</option>
+                            <option>United States</option>
+                            <option>China</option>
+                            <option>Germany</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="center-align" style="margin-top:30px;">
+                    <a href="booking.html" class="btn-large red">
+                        Describe Your Shipment
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- ================= DOMESTIC ================= -->
+            <div id="domesticForm" class="hidden" style="margin-top:40px;">
+
+                <h6 class="blue-text text-darken-2">
+                    Domestic Shipment Details
+                </h6>
+
+                <div class="row">
+
+                    <div class="input-field col s12 m6">
+                        <input type="text" id="fromAddress">
+                        <label for="fromAddress">From Address</label>
+                    </div>
+
+                    <div class="input-field col s12 m6">
+                        <input type="text" id="toAddress">
+                        <label for="toAddress">To Address</label>
+                    </div>
+
+                </div>
+
+                <div id="deliveryEstimate"></div>
+
+                <div class="center-align" style="margin-top:30px;">
+                    <a href="booking.html" class="btn-large red">
+                        Describe Your Shipment
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+
+            <div class="row footer-top">
+
+                <div class="col s12 m4">
+                    <h6 class="footer-title">Head Office</h6>
+                    <p>12 Jupiter Road, Crown Mines<br>
+                        Johannesburg, South Africa</p>
+                </div>
+
+                <div class="col s12 m4">
+                    <h6 class="footer-title">Contact</h6>
+                    <p>+27 72 000 0000</p>
+                    <p>info@moktransports.com</p>
+                </div>
+
+                <div class="col s12 m4">
+                    <h6 class="footer-title">Quick Links</h6>
+                    <ul class="footer-links">
+                        <li><a href="aboutUs.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="quote.html">Get Quote</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom center-align">
+                © 2026 Mok Transport Services. All Rights Reserved.
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- Scripts Order Matters -->
+
+    <!-- Materialize -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+    <!-- Google Maps API -->
+    <script
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBsZik-na0xiGCAdoGfMrvzMhQHOGQjhkM&libraries=places"></script>
+
+    <script>
+        let fromProvince = "";
+        let toProvince = "";
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // Select2
+            $('#countrySelect').select2({
+                placeholder: "Search destination country"
+            });
+
+            const fromInput = document.getElementById("fromAddress");
+            const toInput = document.getElementById("toAddress");
+
+            if (fromInput && toInput && typeof google !== "undefined") {
+
+                const fromAuto = new google.maps.places.Autocomplete(fromInput, {
+                    componentRestrictions: { country: "za" }
+                });
+
+                const toAuto = new google.maps.places.Autocomplete(toInput, {
+                    componentRestrictions: { country: "za" }
+                });
+
+                fromAuto.addListener("place_changed", function () {
+                    extractProvince(fromAuto.getPlace(), "from");
+                });
+
+                toAuto.addListener("place_changed", function () {
+                    extractProvince(toAuto.getPlace(), "to");
+                });
+            }
+        });
+
+        function showInternational() {
+            document.getElementById("internationalForm").classList.remove("hidden");
+            document.getElementById("domesticForm").classList.add("hidden");
+        }
+
+        function showDomestic() {
+            document.getElementById("domesticForm").classList.remove("hidden");
+            document.getElementById("internationalForm").classList.add("hidden");
+        }
+
+        function extractProvince(place, type) {
+            if (!place.address_components) return;
+
+            place.address_components.forEach(component => {
+                if (component.types.includes("administrative_area_level_1")) {
+                    if (type === "from") {
+                        fromProvince = component.long_name;
+                    } else {
+                        toProvince = component.long_name;
+                    }
+                }
+            });
+
+            calculateDeliveryTime();
+        }
+
+        function calculateDeliveryTime() {
+
+            if (!fromProvince || !toProvince) return;
+
+            let estimatedDays = 1;
+
+            if (fromProvince === toProvince) {
+                estimatedDays = 1;
+            }
+            else if (
+                (fromProvince === "Gauteng" && toProvince === "KwaZulu-Natal") ||
+                (fromProvince === "Western Cape" && toProvince === "Gauteng")
+            ) {
+                estimatedDays = 2;
+            }
+            else {
+                estimatedDays = 3;
+            }
+
+            document.getElementById("deliveryEstimate").innerHTML = `
+                <div class="card-panel blue lighten-5">
+                    <strong>Estimated Delivery Time:</strong> 
+                    ${estimatedDays} Business Day(s)
+                </div>
+            `;
+        }
+    </script>
+
+</body>
+
+</html>

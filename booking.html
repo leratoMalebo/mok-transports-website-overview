@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mok Transports | Shipment Booking</title>
+
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .booking-form {
+      padding: 25px;
+      border-radius: 8px;
+    }
+    .logo {
+      max-height: 70px;
+      margin-bottom: 10px;
+    }
+    table input {
+      margin: 0;
+    }
+    .action-buttons .btn {
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body class="grey lighten-4">
+
+<div class="container white booking-form">
+
+  <div class="center">
+    <img src="images/mok-logo.png" class="logo">
+    <h5>Shipment Booking Form</h5>
+  </div>
+
+  <form id="bookingForm">
+
+    <!-- ================= CONSIGNOR ================= -->
+    <h6>From (Consignor)</h6>
+    <div class="row">
+      <div class="input-field col s6">
+        <input id="fromCompany" required>
+        <label for="fromCompany">Company Name</label>
+      </div>
+      <div class="input-field col s6">
+        <input id="fromAddress" required>
+        <label for="fromAddress">Collection Address</label>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="input-field col s6">
+        <input id="fromEmail" type="email" required>
+        <label for="fromEmail">Email Address</label>
+      </div>
+      <div class="input-field col s6">
+        <input id="fromContact" required>
+        <label for="fromContact">Contact Number</label>
+      </div>
+    </div>
+
+    <!-- ================= CONSIGNEE ================= -->
+    <h6>To (Consignee)</h6>
+    <div class="row">
+      <div class="input-field col s6">
+        <input id="toCompany" required>
+        <label for="toCompany">Company Name</label>
+      </div>
+      <div class="input-field col s6">
+        <input id="toAddress" required>
+        <label for="toAddress">Delivery Address</label>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="input-field col s6">
+        <input id="toEmail" type="email" required>
+        <label for="toEmail">Email Address</label>
+      </div>
+      <div class="input-field col s6">
+        <input id="toContact" required>
+        <label for="toContact">Contact Number</label>
+      </div>
+    </div>
+
+    <!-- ================= SHIPMENT TYPE ================= -->
+    <h6>Shipment Type</h6>
+    <p><label><input name="shipmentType" type="radio" value="Documents"><span>Documents</span></label></p>
+    <p><label><input name="shipmentType" type="radio" value="Package"><span>Package</span></label></p>
+    <p><label><input name="shipmentType" type="radio" value="Sample"><span>Sample</span></label></p>
+
+    <div class="input-field">
+      <select id="shipmentReason">
+        <option value="" disabled selected>Select shipment reason</option>
+      </select>
+      <label>Shipment Reason</label>
+    </div>
+
+    <!-- ================= SHIPMENT DETAILS TABLE ================= -->
+    <h6>Shipment Details</h6>
+
+    <table class="striped">
+      <thead>
+        <tr>
+          <th>Qty</th>
+          <th>Description</th>
+          <th>Actual Weight (kg)</th>
+          <th>Distance (km)</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="shipmentTable">
+        <tr>
+          <td><input type="number" value="1" min="1"></td>
+          <td><input type="text"></td>
+          <td><input type="number" class="actualWeight" oninput="calculateWeights()"></td>
+          <td><input type="number"></td>
+          <td>
+            <button type="button" class="btn red btn-small" onclick="removeRow(this)">
+              <i class="material-icons">delete</i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <br>
+    <button type="button" class="btn grey" onclick="addRow()">
+      <i class="material-icons left">add</i>Add Item
+    </button>
+
+    <!-- ================= DIMENSIONS ================= -->
+    <h6>Dimensions (cm)</h6>
+    <div class="row">
+      <div class="input-field col s4">
+        <input id="length" type="number" oninput="calculateWeights()">
+        <label for="length">Length</label>
+      </div>
+      <div class="input-field col s4">
+        <input id="width" type="number" oninput="calculateWeights()">
+        <label for="width">Width</label>
+      </div>
+      <div class="input-field col s4">
+        <input id="height" type="number" oninput="calculateWeights()">
+        <label for="height">Height</label>
+      </div>
+    </div>
+
+    <!-- ================= WEIGHTS ================= -->
+    <div class="row">
+      <div class="input-field col s6">
+        <input id="volumetricWeight" readonly>
+        <label class="active">Volumetric Weight (kg)</label>
+      </div>
+      <div class="input-field col s6">
+        <input id="chargeableWeight" readonly>
+        <label class="active">Chargeable Weight (kg)</label>
+      </div>
+    </div>
+
+    <!-- ================= ACTION BUTTONS ================= -->
+      
+      <div class="col s4">
+        <button type="button" class="btn green" onclick="createInvoice()">Get Quotation</button>
+      </div>
+    </div>
+
+  </form>
+</div>
+
+<footer class="main-footer">
+    <div class="container">
+
+      <div class="row footer-top">
+
+        <div class="col s12 m4">
+          <h6 class="footer-title">Head Office</h6>
+          <p>12 Jupiter Road, Crown Mines<br>
+            Johannesburg, South Africa</p>
+        </div>
+
+        <div class="col s12 m4">
+          <h6 class="footer-title">Contact</h6>
+          <p>+27 72 000 0000</p>
+          <p>info@moktransports.com</p>
+        </div>
+
+        <div class="col s12 m4">
+          <h6 class="footer-title">Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="aboutUs.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="quote.html">Get Quote</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom center-align">
+        © 2026 Mok Transport Services. All Rights Reserved.
+      </div>
+
+    </div>
+  </footer>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+<script src="assests/booking.js"></script>
+</body>
+</html>

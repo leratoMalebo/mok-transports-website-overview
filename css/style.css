@@ -1,0 +1,474 @@
+/* GLOBAL */
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #ffffff;
+  color: #0D47A1;
+}
+
+/* NAVBAR */
+nav {
+  background-color: #0D47A1;
+  padding: 0 30px;
+}
+
+.brand-logo img {
+  height: 45px;
+}
+
+/* SLIDER / HERO (REDUCED HEIGHT) */
+.slider {
+  height: 380px !important;
+}
+
+.slider .slides {
+  height: 380px !important;
+}
+
+.slider .slides li img {
+  height: 380px;
+  object-fit: cover;
+  filter: brightness(65%);
+}
+
+.slider .caption {
+  top: 40%;
+}
+
+.slider .caption h3 {
+  font-weight: 600;
+}
+
+/* SECTIONS */
+.page-section {
+  padding: 70px 0;
+}
+
+/* VALUES */
+.values-row i {
+  font-size: 44px;
+  margin-bottom: 10px;
+  color: #0D47A1;
+}
+
+/* CARDS */
+.card {
+  border-radius: 14px;
+}
+
+.card-image img {
+  height: 260px;
+  object-fit: cover;
+}
+
+/* ===============================
+   FOOTER - PREMIUM VERSION
+=================================*/
+
+.main-footer {
+  background: #0d47a1;
+  color: #ffffff;
+  padding: 45px 0 0 0;
+  font-size: 14px;
+}
+
+.footer-heading {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.footer-description {
+  line-height: 1.6;
+  color: #ffffff;
+}
+
+.main-footer p {
+  margin: 6px 0;
+}
+
+.main-footer i.tiny {
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 6px;
+}
+
+.footer-links a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #bbdefb;
+}
+
+.footer-social {
+  margin-top: 10px;
+}
+
+.footer-social a {
+  color: #ffffff;
+  margin-right: 12px;
+  transition: 0.3s ease;
+}
+
+.footer-social a:hover {
+  color: #bbdefb;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 15px 0;
+  margin-top: 30px;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* AFRICA ROUTES ANIMATION */
+
+.route-line {
+  position: absolute;
+  height: 3px;
+  background: #0D47A1;
+  animation: moveRoute 3s infinite alternate ease-in-out;
+  opacity: 0.8;
+}
+
+/* Example route positions (adjust slightly if needed) */
+.route1 {
+  top: 45%;
+  left: 30%;
+  width: 180px;
+}
+
+.route2 {
+  top: 52%;
+  left: 40%;
+  width: 200px;
+}
+
+.route3 {
+  top: 60%;
+  left: 35%;
+  width: 150px;
+}
+
+@keyframes moveRoute {
+  from {
+    transform: scaleX(0.6);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* TRUST BADGES */
+
+.trust-badge {
+  padding: 30px;
+  border-radius: 12px;
+  transition: 0.4s ease;
+  animation: floatBadge 4s ease-in-out infinite;
+}
+
+.trust-badge img {
+  height: 80px;
+  margin-bottom: 15px;
+}
+
+.trust-badge:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes floatBadge {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+h4 {
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+h5 {
+  font-weight: 500;
+}
+
+p {
+  color: #555;
+  font-size: 15px;
+}
+
+.section-padding {
+  padding: 70px 0;
+}
+
+.contact-textarea {
+  min-height: 150px !important;
+}
+
+.contact-card {
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.value-card {
+  padding: 30px;
+}
+
+.section-padding {
+  padding: 70px 0;
+}
+
+
+.service-card {
+  height: 100%;
+  transition: 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+}
+
+.process-step {
+  padding: 30px;
+}
+
+.step-number {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0d47a1;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.fleet-card img {
+  height: 220px;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  background: rgba(0,0,0,0.45);
+  padding: 30px;
+  border-radius: 6px;
+}
+
+.main-footer {
+  background: #0d47a1;
+  color: #ffffff;
+}
+
+.main-footer p,
+.main-footer a {
+  color: #ffffff;
+}
+
+.main-footer a:hover {
+  color: #bbdefb;
+}
+
+.main-footer {
+  background: #0d47a1;
+  color: #ffffff;
+}
+
+.main-footer p,
+.main-footer a {
+  color: #ffffff;
+}
+
+.main-footer a:hover {
+  color: #bbdefb;
+}
+
+.cta-btn {
+  transition: all 0.3s ease;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.cta-btn:active {
+  transform: translateY(0px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* ===============================
+   PARTNERSHIP SECTION FIX
+=================================*/
+
+.partnership-row {
+  margin-top: 40px;
+}
+
+.partnership-card {
+  background: #ffffff;
+  padding: 30px 20px;
+  border-radius: 8px;
+  height: 280px; /* LOCK HEIGHT */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: 0.3s ease;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.partnership-card:hover {
+  transform: translateY(-5px);
+}
+
+.partnership-image {
+  height: 120px; /* LOCK IMAGE AREA */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.partnership-image img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.partnership-card h6 {
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+/* ===============================
+   FOOTER SPACING REFINEMENT
+=================================*/
+
+.main-footer {
+  padding: 60px 0 30px 0;
+}
+
+.footer-top .col {
+  padding: 0 30px; /* INCREASE SIDE SPACE */
+}
+
+.footer-title {
+  margin-bottom: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.main-footer p {
+  margin-bottom: 10px;
+  line-height: 1.7;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-bottom {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+
+.hero-container {
+    position: relative;
+    /* This controls how much space it takes. 60% of the screen height is a professional standard. */
+    height: 60vh; 
+    min-height: 400px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* Replace 'images/Blue_truck.jpg' with your actual image path */
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                url('../images/africa-map.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+.hero-content {
+    z-index: 2;
+    padding: 0 20px;
+}
+
+.hero-content h3 {
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    margin-bottom: 10px;
+}
+
+.hero-content h5 {
+    font-weight: 300;
+    margin-top: 0;
+}
+
+/* Shared Hero Logic */
+.hero-container {
+    position: relative;
+    height: 45vh; /* Slightly shorter for inner pages */
+    min-height: 300px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+/* The Dark Overlay tint */
+.hero-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Adjust 0.5 to make it darker/lighter */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2; /* Sits above the dark tint */
+    padding: 0 20px;
+}
+
+/* Page Specific Images */
+
+.hero-quote {
+    background-image: url('../images/delivery_note.jpg');
+}
+
+
+
+
+ 
+
+
+
