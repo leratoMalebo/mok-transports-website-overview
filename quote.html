@@ -5,17 +5,12 @@
     <title>Get a Quote | Mok Transport Services</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+     <link rel="icon" type="image/png" href="images/favicon.png">
+
     <!-- Icons & CSS -->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
     <link rel="stylesheet" href="css/style.css">
-
-    <!-- jQuery (Required for Select2) -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-    <!-- Select2 -->
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
     <style>
         body {
@@ -74,151 +69,368 @@
             <a href="index.html" class="brand-logo">
                 <img src="images/mok-logo.png" alt="Mok Transports Logo">
             </a>
-
+            <ul class="right hide-on-med-and-down">
+                <li><a class="white-text" href="aboutUs.html">About</a></li>
+                <li><a class="white-text" href="services.html">Services</a></li>
+                <li class="active"><a href="quote.html">Get a Quote</a></li>
+                <li><a class="white-text" href="contact.html">Contact</a></li>
+            </ul>
         </div>
     </nav>
 
     <!-- HERO -->
-   <section class="hero-container hero-quote">
-    <div class="hero-content center-align">
-        <h3 class="white-text">Request a Shipment Quote</h3>
-        <h5 class="white-text">Domestic and International Logistics Solutions</h5>
-    </div>
-</section>
+    <section class="hero-container hero-quote">
+        <div class="hero-content center-align">
+            <h3 class="white-text">Request a Shipment Quote</h3>
+            <h5 class="white-text">Domestic and International Logistics Solutions</h5>
+        </div>
+    </section>
 
     <!-- QUOTE SECTION -->
     <div class="container quote-wrapper">
-        <div class="card quote-card z-depth-3">
 
-            <h5 class="center-align blue-text text-darken-3">
-                Select Shipment Type
-            </h5>
+      <!-- STEP 1: Choose shipment type -->
+      <div id="step1">
+        <div class="card quote-card z-depth-2">
+          <h5 class="center-align blue-text text-darken-3" style="margin-bottom:6px;">
+            What are you shipping?
+          </h5>
+          <p class="center-align grey-text" style="margin-bottom:32px;">
+            Select your shipment type to get started
+          </p>
 
-            <div class="row" style="margin-top:30px;">
-                <div class="col s12 m6">
-                    <button class="btn blue darken-3 shipment-type-btn" onclick="showInternational()">
-                        International Shipment
-                    </button>
-                </div>
+          <div class="row">
 
-                <div class="col s12 m6">
-                    <button class="btn grey darken-1 shipment-type-btn" onclick="showDomestic()">
-                        Domestic Shipment
-                    </button>
-                </div>
+            <!-- International -->
+            <div class="col s12 m6 l4" style="display:flex;">
+              <div class="service-option-card" onclick="showInternational()" style="width:100%;">
+                <i class="material-icons">flight_takeoff</i>
+                <h6>International / Cross-Border</h6>
+                <p>Shipping to Botswana, Namibia, Zambia, Zimbabwe, Mozambique or worldwide via DHL</p>
+                <button class="btn blue darken-3" style="width:100%;">Select</button>
+              </div>
             </div>
 
-            <!-- ================= INTERNATIONAL ================= -->
-            <div id="internationalForm" class="hidden" style="margin-top:40px;">
-
-                <h6 class="blue-text text-darken-2">
-                    International Shipment Details
-                </h6>
-
-                <div class="row">
-
-                    <div class="col s12 m6">
-                        <label class="active">From Country</label>
-                        <p>
-                            <img src="https://flagcdn.com/w20/za.png" class="flag-img">
-                            South Africa
-                        </p>
-                    </div>
-
-                    <div class="col s12 m6">
-                        <label>To Country</label>
-                        <select id="countrySelect">
-                            <option value="">Select Destination Country</option>
-                            <option>Botswana</option>
-                            <option>Namibia</option>
-                            <option>Zimbabwe</option>
-                            <option>Mozambique</option>
-                            <option>Zambia</option>
-                            <option>United Kingdom</option>
-                            <option>United States</option>
-                            <option>China</option>
-                            <option>Germany</option>
-                        </select>
-                    </div>
-
-                </div>
-
-                <div class="center-align" style="margin-top:30px;">
-                    <a href="booking.html" class="btn-large red">
-                        Describe Your Shipment
-                    </a>
-                </div>
-
+            <!-- Domestic Courier -->
+            <div class="col s12 m6 l4" style="display:flex;">
+              <div class="service-option-card" onclick="showDomestic()" style="width:100%;">
+                <i class="material-icons">inventory_2</i>
+                <h6>Domestic Courier</h6>
+                <p>Parcels, documents and packages delivered anywhere within South Africa</p>
+                <button class="btn blue darken-3" style="width:100%;">Select</button>
+              </div>
             </div>
 
-            <!-- ================= DOMESTIC ================= -->
-            <div id="domesticForm" class="hidden" style="margin-top:40px;">
-
-                <h6 class="blue-text text-darken-2">
-                    Domestic Shipment Details
-                </h6>
-
-                <div class="row">
-
-                    <div class="input-field col s12 m6">
-                        <input type="text" id="fromAddress">
-                        <label for="fromAddress">From Address</label>
-                    </div>
-
-                    <div class="input-field col s12 m6">
-                        <input type="text" id="toAddress">
-                        <label for="toAddress">To Address</label>
-                    </div>
-
-                </div>
-
-                <div id="deliveryEstimate"></div>
-
-                <div class="center-align" style="margin-top:30px;">
-                    <a href="booking.html" class="btn-large red">
-                        Describe Your Shipment
-                    </a>
-                </div>
-
+            <!-- Truck Freight -->
+            <div class="col s12 m6 l4" style="display:flex;">
+              <div class="service-option-card" onclick="showTruckForm()" style="width:100%;">
+                <i class="material-icons">local_shipping</i>
+                <h6>Truck Freight</h6>
+                <p>Full or part loads — heavy haulage, pallets and bulk cargo across South Africa</p>
+                <button class="btn orange darken-2 white-text" style="width:100%;">Select</button>
+              </div>
             </div>
 
+          </div>
         </div>
+      </div>
+
+      <!-- STEP 2a: INTERNATIONAL FORM -->
+      <div id="internationalForm" class="hidden">
+        <div class="card quote-card z-depth-2">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:24px;">
+            <button onclick="backToStep1()" class="btn-flat blue-text" style="padding:0; min-width:0;">
+              <i class="material-icons">arrow_back</i>
+            </button>
+            <h5 class="blue-text text-darken-3" style="margin:0;">International / Cross-Border Shipment</h5>
+          </div>
+
+          <div class="row">
+            <div class="col s12 m6">
+              <label class="active" style="font-size:12px; color:#999; font-weight:600; letter-spacing:0.5px; text-transform:uppercase;">Shipping From</label>
+              <div style="display:flex; align-items:center; gap:10px; margin-top:8px; padding:12px 14px; background:#f5f7ff; border-radius:8px;">
+                <img src="https://flagcdn.com/w40/za.png" class="flag-img" style="width:30px; border-radius:3px;">
+                <span style="font-weight:600; color:#333;">South Africa</span>
+              </div>
+            </div>
+            <div class="col s12 m6">
+              <div class="input-field">
+                <select id="countrySelect">
+                  <option value="">Select Destination Country</option>
+                  <optgroup label="Southern Africa">
+                    <option>Botswana</option>
+                    <option>Namibia</option>
+                    <option>Zimbabwe</option>
+                    <option>Mozambique</option>
+                    <option>Zambia</option>
+                    <option>Eswatini</option>
+                    <option>Lesotho</option>
+                  </optgroup>
+                  <optgroup label="International">
+                    <option>United Kingdom</option>
+                    <option>United States</option>
+                    <option>China</option>
+                    <option>Germany</option>
+                    <option>United Arab Emirates</option>
+                    <option>Australia</option>
+                    <option>Other</option>
+                  </optgroup>
+                </select>
+                <label>To Country</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-panel blue lighten-5" style="border-radius:8px; margin-top:10px;">
+            <i class="material-icons" style="vertical-align:middle; margin-right:6px; color:#1565C0;">info</i>
+            <span style="font-size:13px; color:#1a237e;">Our team will confirm routing, transit times and documentation requirements after reviewing your shipment.</span>
+          </div>
+
+          <div class="center-align" style="margin-top:28px;">
+            <a href="quotations.html" class="btn-large blue darken-3 white-text" style="margin-right:12px;">
+              <i class="material-icons left">description</i>Describe Your Shipment
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2b: DOMESTIC FORM -->
+      <div id="domesticForm" class="hidden">
+        <div class="card quote-card z-depth-2">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:24px;">
+            <button onclick="backToStep1()" class="btn-flat blue-text" style="padding:0; min-width:0;">
+              <i class="material-icons">arrow_back</i>
+            </button>
+            <h5 class="blue-text text-darken-3" style="margin:0;">Domestic Shipment — South Africa</h5>
+          </div>
+
+          <div class="row">
+            <div class="input-field col s12 m6">
+              <input type="text" id="fromAddress" autocomplete="off">
+              <label for="fromAddress">Collection Address / City</label>
+            </div>
+            <div class="input-field col s12 m6">
+              <input type="text" id="toAddress" autocomplete="off">
+              <label for="toAddress">Delivery Address / City</label>
+            </div>
+          </div>
+
+          <div id="deliveryEstimate"></div>
+
+          <div class="center-align" style="margin-top:28px;">
+            <a href="quotations.html" class="btn-large blue darken-3 white-text">
+              <i class="material-icons left">description</i>Describe Your Shipment
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2c: TRUCK FREIGHT FORM -->
+      <div id="truckForm" class="hidden">
+        <div class="card quote-card z-depth-2">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:24px;">
+            <button onclick="backToStep1()" class="btn-flat blue-text" style="padding:0; min-width:0;">
+              <i class="material-icons">arrow_back</i>
+            </button>
+            <h5 class="blue-text text-darken-3" style="margin:0;">Truck Freight Quote</h5>
+          </div>
+
+          <div class="contact-type-pill">
+            <i class="material-icons" style="font-size:14px;">local_shipping</i> Road Freight Request
+          </div>
+
+          <div class="truck-form-card" style="padding:0; box-shadow:none;">
+
+            <!-- Route -->
+            <h6 style="color:#0D47A1; font-weight:700; margin-bottom:16px; font-size:14px; text-transform:uppercase; letter-spacing:0.5px;">
+              <i class="material-icons" style="vertical-align:middle; font-size:16px; margin-right:4px;">route</i> Route Details
+            </h6>
+
+            <div class="row">
+              <div class="input-field col s12 m6">
+                <input type="text" id="truckFrom" oninput="resetDistance()">
+                <label for="truckFrom">Pickup City / Town</label>
+              </div>
+              <div class="input-field col s12 m6">
+                <input type="text" id="truckTo" oninput="resetDistance()">
+                <label for="truckTo">Delivery City / Town</label>
+              </div>
+            </div>
+
+            <div class="center-align" style="margin-bottom:20px;">
+              <button class="btn blue darken-2" onclick="calculateDistance()" id="calcBtn">
+                <i class="material-icons left">my_location</i>Calculate Distance
+              </button>
+            </div>
+
+            <div id="distanceResult" class="hidden">
+              <div class="truck-route-display">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                  <div>
+                    <div style="font-size:11px; color:#666; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">Estimated Distance</div>
+                    <div class="distance-value"><span id="distKm">—</span></div>
+                    <div class="distance-unit">kilometres</div>
+                    <div class="duration-text" id="distDuration"></div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-size:11px; color:#666; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">Route</div>
+                    <div style="font-weight:600; color:#333;" id="routeSummary"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cargo -->
+            <h6 style="color:#0D47A1; font-weight:700; margin-top:28px; margin-bottom:16px; font-size:14px; text-transform:uppercase; letter-spacing:0.5px;">
+              <i class="material-icons" style="vertical-align:middle; font-size:16px; margin-right:4px;">inventory_2</i> Cargo Details
+            </h6>
+
+            <div class="row">
+              <div class="input-field col s12 m4">
+                <select id="truckType">
+                  <option value="" disabled selected>Select truck size</option>
+                  <option value="1-ton bakkie">1-Ton Bakkie</option>
+                  <option value="4-ton truck">4-Ton Truck</option>
+                  <option value="8-ton truck">8-Ton Truck</option>
+                  <option value="14-ton rigid">14-Ton Rigid</option>
+                  <option value="22-ton semi-truck">22-Ton Semi-Truck</option>
+                  <option value="34-ton interlink">34-Ton Interlink</option>
+                </select>
+                <label>Required Truck Size</label>
+              </div>
+              <div class="input-field col s12 m4">
+                <input type="number" id="truckWeight" placeholder="e.g. 5000" min="0">
+                <label for="truckWeight">Cargo Weight (kg)</label>
+              </div>
+              <div class="input-field col s12 m4">
+                <select id="cargoType">
+                  <option value="" disabled selected>Cargo type</option>
+                  <option value="General Goods">General Goods</option>
+                  <option value="Palletised Freight">Palletised Freight</option>
+                  <option value="Building Materials">Building Materials</option>
+                  <option value="Machinery / Equipment">Machinery / Equipment</option>
+                  <option value="Furniture">Furniture</option>
+                  <option value="Perishables">Perishables</option>
+                  <option value="Hazardous Materials">Hazardous Materials</option>
+                  <option value="Agricultural Produce">Agricultural Produce</option>
+                  <option value="Other">Other</option>
+                </select>
+                <label>Cargo Type</label>
+              </div>
+            </div>
+
+            <div class="input-field">
+              <textarea id="truckNotes" class="materialize-textarea" style="min-height:80px;"></textarea>
+              <label for="truckNotes">Additional Requirements (loading access, special handling, hazardous details, etc.)</label>
+            </div>
+
+            <!-- Contact -->
+            <h6 style="color:#0D47A1; font-weight:700; margin-top:10px; margin-bottom:16px; font-size:14px; text-transform:uppercase; letter-spacing:0.5px;">
+              <i class="material-icons" style="vertical-align:middle; font-size:16px; margin-right:4px;">person</i> Your Contact Details
+            </h6>
+
+            <div class="row">
+              <div class="input-field col s12 m6">
+                <input type="text" id="truckName">
+                <label for="truckName">Full Name</label>
+              </div>
+              <div class="input-field col s12 m6">
+                <input type="text" id="truckCompany">
+                <label for="truckCompany">Company Name (optional)</label>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="input-field col s12 m6">
+                <input type="email" id="truckEmail">
+                <label for="truckEmail">Email Address</label>
+              </div>
+              <div class="input-field col s12 m6">
+                <input type="tel" id="truckPhone">
+                <label for="truckPhone">Phone Number</label>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="input-field col s12 m6">
+                <input type="date" id="truckDate">
+                <label for="truckDate" class="active">Preferred Collection Date</label>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:10px; padding-top:20px; border-top:1px solid #e8edf5;">
+              <p style="font-size:12px; color:#999; margin:0;">
+                <i class="material-icons" style="font-size:14px; vertical-align:middle; color:#43A047;">lock</i>
+                Your info is kept confidential. We respond within 2 business hours.
+              </p>
+              <button class="btn-large orange darken-2 white-text" onclick="submitTruckQuote()">
+                <i class="material-icons left">send</i>Submit Freight Quote
+              </button>
+            </div>
+
+            <!-- Success msg -->
+            <div id="truckSuccess" class="hidden card-panel green lighten-5" style="border-radius:10px; margin-top:20px; text-align:center; padding:28px;">
+              <i class="material-icons" style="font-size:48px; color:#43A047;">check_circle</i>
+              <h5 style="color:#2E7D32; margin:12px 0 8px;">Quote Request Sent!</h5>
+              <p style="color:#555; margin:0;">Thank you. Our team will contact you within <strong>2 business hours</strong> with a detailed freight quote.</p>
+              <a href="index.html" class="btn blue darken-3" style="margin-top:18px;">Back to Home</a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
     </div>
 
     <footer class="main-footer">
-        <div class="container">
+  <div class="container">
+    <div class="row">
 
-            <div class="row footer-top">
-
-                <div class="col s12 m4">
-                    <h6 class="footer-title">Head Office</h6>
-                    <p>12 Jupiter Road, Crown Mines<br>
-                        Johannesburg, South Africa</p>
-                </div>
-
-                <div class="col s12 m4">
-                    <h6 class="footer-title">Contact</h6>
-                    <p>+27 72 000 0000</p>
-                    <p>info@moktransports.com</p>
-                </div>
-
-                <div class="col s12 m4">
-                    <h6 class="footer-title">Quick Links</h6>
-                    <ul class="footer-links">
-                        <li><a href="aboutUs.html">About Us</a></li>
-                        <li><a href="services.html">Services</a></li>
-                        <li><a href="quote.html">Get Quote</a></li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <div class="footer-bottom center-align">
-                © 2026 Mok Transport Services. All Rights Reserved.
-            </div>
-
+      <!-- Brand -->
+      <div class="col s12 m4 footer-col">
+        <img src="images/mok-logo.png" alt="Mok Transport Services" class="footer-logo">
+        <h6 class="footer-heading">Mok Transport Services</h6>
+        <p class="footer-description">
+          A Johannesburg-based logistics company delivering reliable national,
+          cross-border and international freight solutions across Southern Africa and beyond.
+        </p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="material-icons">facebook</i></a>
+          <a href="#" aria-label="LinkedIn"><i class="material-icons">linkedin</i></a>
+          <a href="mailto:info@moktransports.com" aria-label="Email"><i class="material-icons">email</i></a>
         </div>
-    </footer>
+      </div>
+
+      <!-- Contact -->
+      <div class="col s12 m4 footer-col">
+        <h6 class="footer-heading">Contact Us</h6>
+        <p><i class="material-icons tiny">location_on</i>12 Jupiter Road, Crown Mines, Johannesburg</p>
+        <p><i class="material-icons tiny">phone</i>011 834 6496</p>
+        <p><i class="material-icons tiny">email</i>info@moktransports.com</p>
+        <p><i class="material-icons tiny">schedule</i>Mon – Fri: 07:00 – 17:00</p>
+      </div>
+
+      <!-- Links -->
+      <div class="col s12 m4 footer-col">
+        <h6 class="footer-heading">Quick Links</h6>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="aboutUs.html">About Us</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="quote.html">Get a Quote</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Mok Transport Services (PTY) LTD &nbsp;|&nbsp; All Rights Reserved &nbsp;|&nbsp;
+    <a href="mailto:info@moktransports.com">info@moktransports.com</a>
+  </div>
+</footer>
 
 
     <!-- Scripts Order Matters -->
@@ -228,96 +440,207 @@
 
     <!-- Google Maps API -->
     <script
-        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBsZik-na0xiGCAdoGfMrvzMhQHOGQjhkM&libraries=places"></script>
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBsZik-na0xiGCAdoGfMrvzMhQHOGQjhkM&libraries=places,geometry"></script>
 
     <script>
-        let fromProvince = "";
-        let toProvince = "";
-
-        document.addEventListener('DOMContentLoaded', function () {
-
-            // Select2
-            $('#countrySelect').select2({
-                placeholder: "Search destination country"
-            });
-
-            const fromInput = document.getElementById("fromAddress");
-            const toInput = document.getElementById("toAddress");
-
-            if (fromInput && toInput && typeof google !== "undefined") {
-
-                const fromAuto = new google.maps.places.Autocomplete(fromInput, {
-                    componentRestrictions: { country: "za" }
-                });
-
-                const toAuto = new google.maps.places.Autocomplete(toInput, {
-                    componentRestrictions: { country: "za" }
-                });
-
-                fromAuto.addListener("place_changed", function () {
-                    extractProvince(fromAuto.getPlace(), "from");
-                });
-
-                toAuto.addListener("place_changed", function () {
-                    extractProvince(toAuto.getPlace(), "to");
-                });
-            }
-        });
+        // ── Step navigation ──────────────────────────────────────────
+        function backToStep1() {
+            document.getElementById('step1').classList.remove('hidden');
+            document.getElementById('internationalForm').classList.add('hidden');
+            document.getElementById('domesticForm').classList.add('hidden');
+            document.getElementById('truckForm').classList.add('hidden');
+        }
 
         function showInternational() {
-            document.getElementById("internationalForm").classList.remove("hidden");
-            document.getElementById("domesticForm").classList.add("hidden");
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('internationalForm').classList.remove('hidden');
+            document.getElementById('domesticForm').classList.add('hidden');
+            document.getElementById('truckForm').classList.add('hidden');
+            // Init Materialize select
+            M.FormSelect.init(document.querySelectorAll('select'));
         }
 
         function showDomestic() {
-            document.getElementById("domesticForm").classList.remove("hidden");
-            document.getElementById("internationalForm").classList.add("hidden");
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('domesticForm').classList.remove('hidden');
+            document.getElementById('internationalForm').classList.add('hidden');
+            document.getElementById('truckForm').classList.add('hidden');
         }
 
-        function extractProvince(place, type) {
-            if (!place.address_components) return;
+        function showTruckForm() {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('truckForm').classList.remove('hidden');
+            document.getElementById('internationalForm').classList.add('hidden');
+            document.getElementById('domesticForm').classList.add('hidden');
+            M.FormSelect.init(document.querySelectorAll('select'));
+            M.updateTextFields();
+        }
 
-            place.address_components.forEach(component => {
-                if (component.types.includes("administrative_area_level_1")) {
-                    if (type === "from") {
-                        fromProvince = component.long_name;
-                    } else {
-                        toProvince = component.long_name;
-                    }
+        // ── Domestic: delivery estimate from Google Places ────────────
+        let fromProvince = "", toProvince = "";
+
+        document.addEventListener('DOMContentLoaded', function () {
+            M.FormSelect.init(document.querySelectorAll('select'));
+
+            const fromInput = document.getElementById("fromAddress");
+            const toInput   = document.getElementById("toAddress");
+
+            if (fromInput && toInput && typeof google !== "undefined") {
+                const fromAuto = new google.maps.places.Autocomplete(fromInput, { componentRestrictions: { country: "za" } });
+                const toAuto   = new google.maps.places.Autocomplete(toInput,   { componentRestrictions: { country: "za" } });
+                fromAuto.addListener("place_changed", () => extractProvince(fromAuto.getPlace(), "from"));
+                toAuto.addListener("place_changed",   () => extractProvince(toAuto.getPlace(),   "to"));
+            }
+        });
+
+        function extractProvince(place, type) {
+            if (!place || !place.address_components) return;
+            place.address_components.forEach(c => {
+                if (c.types.includes("administrative_area_level_1")) {
+                    if (type === "from") fromProvince = c.long_name;
+                    else                 toProvince   = c.long_name;
                 }
             });
-
             calculateDeliveryTime();
         }
 
         function calculateDeliveryTime() {
-
             if (!fromProvince || !toProvince) return;
+            let days = fromProvince === toProvince ? 1
+                     : ((fromProvince==="Gauteng"&&toProvince==="KwaZulu-Natal")||(fromProvince==="Western Cape"&&toProvince==="Gauteng")) ? 2
+                     : 3;
+            document.getElementById("deliveryEstimate").innerHTML =
+                `<div class="card-panel blue lighten-5" style="border-radius:8px;">
+                    <i class="material-icons" style="vertical-align:middle; color:#1565C0; margin-right:6px;">schedule</i>
+                    <strong>Estimated Delivery:</strong> ${days} Business Day(s)
+                    <span style="font-size:12px; color:#777; margin-left:8px;">(subject to confirmation)</span>
+                 </div>`;
+        }
 
-            let estimatedDays = 1;
+        // ── Truck Freight: distance calculation via Google Maps ───────
+        function resetDistance() {
+            document.getElementById('distanceResult').classList.add('hidden');
+        }
 
-            if (fromProvince === toProvince) {
-                estimatedDays = 1;
-            }
-            else if (
-                (fromProvince === "Gauteng" && toProvince === "KwaZulu-Natal") ||
-                (fromProvince === "Western Cape" && toProvince === "Gauteng")
-            ) {
-                estimatedDays = 2;
-            }
-            else {
-                estimatedDays = 3;
+        function calculateDistance() {
+            const from = document.getElementById('truckFrom').value.trim();
+            const to   = document.getElementById('truckTo').value.trim();
+
+            if (!from || !to) {
+                M.toast({ html: 'Please enter both pickup and delivery locations.', classes: 'orange darken-2' });
+                return;
             }
 
-            document.getElementById("deliveryEstimate").innerHTML = `
-                <div class="card-panel blue lighten-5">
-                    <strong>Estimated Delivery Time:</strong> 
-                    ${estimatedDays} Business Day(s)
-                </div>
-            `;
+            if (typeof google === "undefined") {
+                // Fallback: just show a prompt without real distance
+                document.getElementById('distKm').textContent   = '—';
+                document.getElementById('distDuration').textContent = 'Distance calculation unavailable offline.';
+                document.getElementById('routeSummary').textContent = from + ' → ' + to;
+                document.getElementById('distanceResult').classList.remove('hidden');
+                return;
+            }
+
+            const btn = document.getElementById('calcBtn');
+            btn.innerHTML = '<i class="material-icons left">hourglass_empty</i>Calculating...';
+            btn.disabled = true;
+
+            const service = new google.maps.DistanceMatrixService();
+            service.getDistanceMatrix({
+                origins: [from + ', South Africa'],
+                destinations: [to + ', South Africa'],
+                travelMode: google.maps.TravelMode.DRIVING,
+                unitSystem: google.maps.UnitSystem.METRIC
+            }, (response, status) => {
+                btn.innerHTML = '<i class="material-icons left">my_location</i>Calculate Distance';
+                btn.disabled = false;
+
+                if (status === 'OK' && response.rows[0].elements[0].status === 'OK') {
+                    const el  = response.rows[0].elements[0];
+                    const km  = el.distance.text;
+                    const dur = el.duration.text;
+                    document.getElementById('distKm').textContent       = km;
+                    document.getElementById('distDuration').textContent = 'Estimated driving time: ' + dur;
+                    document.getElementById('routeSummary').textContent = from + ' → ' + to;
+                    document.getElementById('distanceResult').classList.remove('hidden');
+                } else {
+                    M.toast({ html: 'Could not calculate distance. Please check the city names.', classes: 'red' });
+                }
+            });
+        }
+
+        // ── Truck freight email submission ────────────────────────────
+        function submitTruckQuote() {
+            const name     = document.getElementById('truckName').value.trim();
+            const email    = document.getElementById('truckEmail').value.trim();
+            const phone    = document.getElementById('truckPhone').value.trim();
+            const from     = document.getElementById('truckFrom').value.trim();
+            const to       = document.getElementById('truckTo').value.trim();
+            const truck    = document.getElementById('truckType').value;
+            const weight   = document.getElementById('truckWeight').value.trim();
+            const cargo    = document.getElementById('cargoType').value;
+            const notes    = document.getElementById('truckNotes').value.trim();
+            const company  = document.getElementById('truckCompany').value.trim();
+            const date     = document.getElementById('truckDate').value;
+            const distText = document.getElementById('distKm').textContent || 'Not calculated';
+
+            if (!name || !email || !phone) {
+                M.toast({ html: 'Please fill in your Name, Email and Phone.', classes: 'red' });
+                return;
+            }
+            if (!from || !to) {
+                M.toast({ html: 'Please enter both pickup and delivery locations.', classes: 'orange darken-2' });
+                return;
+            }
+
+            const ref = 'MOK-TRK-' + Date.now().toString().slice(-6);
+
+            const subject = 'New Truck Freight Quote Request — ' + from + ' to ' + to;
+            const body =
+`NEW TRUCK FREIGHT QUOTE REQUEST
+Reference : ${ref}
+Submitted : ${new Date().toLocaleString('en-ZA')}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ROUTE DETAILS
+Pickup   : ${from}
+Delivery : ${to}
+Distance : ${distText}
+
+CARGO DETAILS
+Truck Size   : ${truck || 'Not specified'}
+Cargo Weight : ${weight ? weight + ' kg' : 'Not specified'}
+Cargo Type   : ${cargo || 'Not specified'}
+Collection   : ${date || 'Not specified'}
+
+Special Requirements:
+${notes || 'None'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CUSTOMER DETAILS
+Name    : ${name}
+Company : ${company || 'N/A'}
+Email   : ${email}
+Phone   : ${phone}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Submitted via Mok Transport Services website.
+Reply to customer at: ${email}`;
+
+            const mailto = 'mailto:info@moktransports.com,neo@moktransports.com'
+                         + '?subject=' + encodeURIComponent(subject)
+                         + '&body='    + encodeURIComponent(body);
+
+            window.location.href = mailto;
+
+            setTimeout(() => {
+                document.getElementById('truckSuccess').classList.remove('hidden');
+                document.getElementById('truckSuccess').scrollIntoView({ behavior: 'smooth' });
+            }, 900);
         }
     </script>
 
 </body>
 
 </html>
+
+
+
