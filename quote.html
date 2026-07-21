@@ -12,45 +12,41 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
     <link rel="stylesheet" href="css/style.css">
 
-    
-</head>
+    </head>
 
 <body>
 
-      <!-- NAV -->
-  <nav>
-    <div class="nav-wrapper">
-      <a href="index.html" class="brand-logo">
-        <img src="images/mok-logo.png" alt="Mok Transports Services Logo">
-      </a>
-      <ul class="right hide-on-med-and-down">
-        <li><a href="aboutUs.html">About</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li class="active"><a href="quote.html">Get a Quote</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
+    <!-- NAV -->
+    <nav>
+        <div class="nav-wrapper">
+            <a href="index.html" class="brand-logo">
+                <img src="images/mok-logo.png" alt="Mok Transports Logo">
+            </a>
+            <ul class="right hide-on-med-and-down">
+                <li><a href="aboutUs.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li class="active"><a href="quote.html">Get a Quote</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
 
-      <!-- PAGE HERO -->
-  <section class="page-hero hero-quote">
-    <div class="page-hero-content">
-      <span class="page-hero-eyebrow">Request a Quote</span>
-      <h1>Get a Shipment Quote</h1>
-      <p>Domestic and International Logistics Solutions</p>
+      <!-- HERO SLIDER -->
+  <section>
+    <div class="slider">
+      <ul class="slides">
+        <li>
+          <img src="images/delivering_cargo.jpg">
+          <div class="caption center-align white-text">
+            <h3>Request a Shipment Quote</h3>
+            <h5>Domestic and International Logistics Solutions</h5>
+          </div>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- BREADCRUMB -->
-  <div class="breadcrumb-bar">
-    <div class="container">
-      <a href="index.html">Home</a>
-      <span class="bc-sep">›</span>
-      <span class="bc-current">Get a Quote</span>
-    </div>
-  </div>
-
-  <!-- QUOTE SECTION -->
+    <!-- QUOTE SECTION -->
     <div class="container quote-wrapper">
 
       <!-- STEP 1: Choose shipment type -->
@@ -91,7 +87,7 @@
                 <i class="material-icons">local_shipping</i>
                 <h6>Truck Freight</h6>
                 <p>Full or part loads — heavy haulage, pallets and bulk cargo across South Africa</p>
-                <button class="btn orange darken-2 white-text" style="width:100%;">Select</button>
+                <button class="btn blue darken-3 white-text" style="width:100%;">Select</button>
               </div>
             </div>
 
@@ -328,7 +324,7 @@
                 <i class="material-icons" style="font-size:14px; vertical-align:middle; color:#43A047;">lock</i>
                 Your info is kept confidential. We respond within 2 business hours.
               </p>
-              <button class="btn-large orange darken-2 white-text" onclick="submitTruckQuote()">
+              <button class="btn-large blue darken-3 white-text" onclick="submitTruckQuote()">
                 <i class="material-icons left">send</i>Submit Freight Quote
               </button>
             </div>
@@ -361,11 +357,6 @@
           A Johannesburg-based logistics company delivering reliable national,
           cross-border and international freight solutions across Southern Africa and beyond.
         </p>
-        <div class="footer-social">
-          <a href="#" aria-label="Facebook"><i class="material-icons">facebook</i></a>
-          <a href="#" aria-label="LinkedIn"><i class="material-icons">linkedin</i></a>
-          <a href="mailto:info@moktransports.com" aria-label="Email"><i class="material-icons">email</i></a>
-        </div>
       </div>
 
       <!-- Contact -->
@@ -391,7 +382,6 @@
 
     </div>
   </div>
-
   <div class="footer-bottom">
     &copy; 2026 Mok Transports Services (PTY) LTD &nbsp;&nbsp;|&nbsp;&nbsp;
     All Rights Reserved &nbsp;&nbsp;|&nbsp;&nbsp;
@@ -494,7 +484,7 @@
             const to   = document.getElementById('truckTo').value.trim();
 
             if (!from || !to) {
-                M.toast({ html: 'Please enter both pickup and delivery locations.', classes: 'orange darken-2' });
+                M.toast({ html: 'Please enter both pickup and delivery locations.', classes: 'blue darken-3' });
                 return;
             }
 
@@ -555,7 +545,7 @@
                 return;
             }
             if (!from || !to) {
-                M.toast({ html: 'Please enter both pickup and delivery locations.', classes: 'orange darken-2' });
+                M.toast({ html: 'Please enter both pickup and delivery locations.', classes: 'blue darken-3' });
                 return;
             }
 
@@ -605,6 +595,13 @@ Reply to customer at: ${email}`;
         }
     </script>
 
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      M.Slider.init(document.querySelectorAll('.slider'), {
+        height: 440, indicators: false, interval: 8000
+      });
+    });
+  </script>
 </body>
 
 </html>

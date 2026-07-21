@@ -14,40 +14,37 @@
 
 <body>
 
-      <!-- NAV -->
-  <nav>
-    <div class="nav-wrapper">
-      <a href="index.html" class="brand-logo">
-        <img src="images/mok-logo.png" alt="Mok Transports Services Logo">
-      </a>
-      <ul class="right hide-on-med-and-down">
-        <li><a href="aboutUs.html">About</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="quote.html">Get a Quote</a></li>
-        <li class="active"><a href="contact.html">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
+    <!-- NAV -->
+    <nav>
+        <div class="nav-wrapper">
+            <a href="index.html" class="brand-logo">
+                <img src="images/mok-logo.png" alt="Mok Transports Logo">
+            </a>
+            <ul class="right hide-on-med-and-down">
+                <li><a href="aboutUs.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="quote.html">Get a quote</a></li>
+                <li class="active"><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
 
-      <!-- PAGE HERO -->
-  <section class="page-hero hero-contact">
-    <div class="page-hero-content">
-      <span class="page-hero-eyebrow">Contact Us</span>
-      <h1>Get in Touch</h1>
-      <p>We'd love to hear from you — we respond within 2 business hours</p>
+      <!-- HERO SLIDER -->
+  <section>
+    <div class="slider">
+      <ul class="slides">
+        <li>
+          <img src="images/Blue_truck.jpg">
+          <div class="caption center-align white-text">
+            <h3>Contact Mok Transports Services</h3>
+            <h5>We’d love to hear from you — we respond within 2 business hours</h5>
+          </div>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- BREADCRUMB -->
-  <div class="breadcrumb-bar">
-    <div class="container">
-      <a href="index.html">Home</a>
-      <span class="bc-sep">›</span>
-      <span class="bc-current">Contact</span>
-    </div>
-  </div>
-
-  <!-- CONTACT SECTION -->
+    <!-- CONTACT SECTION -->
     <section class="section-padding">
         <div class="container">
             <div class="row">
@@ -108,11 +105,6 @@
           A Johannesburg-based logistics company delivering reliable national,
           cross-border and international freight solutions across Southern Africa and beyond.
         </p>
-        <div class="footer-social">
-          <a href="#" aria-label="Facebook"><i class="material-icons">facebook</i></a>
-          <a href="#" aria-label="LinkedIn"><i class="material-icons">linkedin</i></a>
-          <a href="mailto:info@moktransports.com" aria-label="Email"><i class="material-icons">email</i></a>
-        </div>
       </div>
 
       <!-- Contact -->
@@ -138,7 +130,6 @@
 
     </div>
   </div>
-
   <div class="footer-bottom">
     &copy; 2026 Mok Transports Services (PTY) LTD &nbsp;&nbsp;|&nbsp;&nbsp;
     All Rights Reserved &nbsp;&nbsp;|&nbsp;&nbsp;
@@ -147,9 +138,15 @@
 </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      M.Slider.init(document.querySelectorAll('.slider'), {
+        height: 440, indicators: false, interval: 8000
+      });
+    });
+  </script>
 
 </body>
 
 </html>
-
 

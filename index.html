@@ -21,10 +21,10 @@
         <img src="images/mok-logo.png" alt="Mok Transports Logo">
       </a>
       <ul class="right hide-on-med-and-down">
-        <li><a class="white-text" href="aboutUs.html">About</a></li>
-        <li><a class="white-text" href="services.html">Services</a></li>
-        <li><a class="white-text" href="quote.html">Get a quote</a></li>
-        <li><a class="white-text" href="contact.html">Contact</a></li>
+        <li><a href="aboutUs.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="quote.html">Get a quote</a></li>
+        <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
   </nav>
@@ -256,11 +256,6 @@
           A Johannesburg-based logistics company delivering reliable national,
           cross-border and international freight solutions across Southern Africa and beyond.
         </p>
-        <div class="footer-social">
-          <a href="#" aria-label="Facebook"><i class="material-icons">facebook</i></a>
-          <a href="#" aria-label="LinkedIn"><i class="material-icons">linkedin</i></a>
-          <a href="mailto:info@moktransports.com" aria-label="Email"><i class="material-icons">email</i></a>
-        </div>
       </div>
 
       <!-- Contact -->
@@ -276,7 +271,7 @@
       <div class="col s12 m4 footer-col">
         <h6 class="footer-heading">Quick Links</h6>
         <ul class="footer-links">
-          <li><a href="index.html">Home</a></li>
+          <li class="active"><a href="index.html">Home</a></li>
           <li><a href="aboutUs.html">About Us</a></li>
           <li><a href="services.html">Our Services</a></li>
           <li><a href="quote.html">Get a Quote</a></li>
@@ -286,7 +281,6 @@
 
     </div>
   </div>
-
   <div class="footer-bottom">
     &copy; 2026 Mok Transports Services (PTY) LTD &nbsp;&nbsp;|&nbsp;&nbsp;
     All Rights Reserved &nbsp;&nbsp;|&nbsp;&nbsp;
@@ -295,6 +289,16 @@
 </footer>
   <!-- ================= JS ================= -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      M.Slider.init(document.querySelectorAll('.slider'), {
+        height: 380,
+        indicators: true,
+        interval: 6000
+      });
+    });
+  </script>
+
   <script>
     document.addEventListener('DOMContentLoaded', function () {
 
@@ -373,5 +377,4 @@
 </body>
 
 </html>
-
 
