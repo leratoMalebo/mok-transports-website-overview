@@ -12,81 +12,45 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
     <link rel="stylesheet" href="css/style.css">
 
-    <style>
-        body {
-            background: #f4f6f9;
-        }
-
-        .hero-section {
-            background: linear-gradient(rgba(0, 0, 0, 0.65),
-                    rgba(0, 0, 0, 0.65)),
-                url('images/delivering_cargo.jpg');
-            background-size: cover;
-            background-position: center;
-            padding: 110px 0;
-            color: white;
-            text-align: center;
-        }
-
-        .quote-wrapper {
-            margin-top: 60px;
-        }
-
-        .quote-card {
-            padding: 40px;
-        }
-
-        .shipment-type-btn {
-            width: 100%;
-            font-weight: 600;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        .flag-img {
-            width: 25px;
-            vertical-align: middle;
-            margin-right: 8px;
-        }
-
-        .select2-container {
-            width: 100% !important;
-        }
-
-        #deliveryEstimate {
-            margin-top: 20px;
-        }
-    </style>
+    
 </head>
 
 <body>
 
-    <!-- NAV -->
-    <nav>
-        <div class="nav-wrapper">
-            <a href="index.html" class="brand-logo">
-                <img src="images/mok-logo.png" alt="Mok Transports Logo">
-            </a>
-            <ul class="right hide-on-med-and-down">
-                <li><a class="white-text" href="aboutUs.html">About</a></li>
-                <li><a class="white-text" href="services.html">Services</a></li>
-                <li class="active"><a href="quote.html">Get a Quote</a></li>
-                <li><a class="white-text" href="contact.html">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+      <!-- NAV -->
+  <nav>
+    <div class="nav-wrapper">
+      <a href="index.html" class="brand-logo">
+        <img src="images/mok-logo.png" alt="Mok Transports Services Logo">
+      </a>
+      <ul class="right hide-on-med-and-down">
+        <li><a href="aboutUs.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li class="active"><a href="quote.html">Get a Quote</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
 
-    <!-- HERO -->
-    <section class="hero-container hero-quote">
-        <div class="hero-content center-align">
-            <h3 class="white-text">Request a Shipment Quote</h3>
-            <h5 class="white-text">Domestic and International Logistics Solutions</h5>
-        </div>
-    </section>
+      <!-- PAGE HERO -->
+  <section class="page-hero hero-quote">
+    <div class="page-hero-content">
+      <span class="page-hero-eyebrow">Request a Quote</span>
+      <h1>Get a Shipment Quote</h1>
+      <p>Domestic and International Logistics Solutions</p>
+    </div>
+  </section>
 
-    <!-- QUOTE SECTION -->
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb-bar">
+    <div class="container">
+      <a href="index.html">Home</a>
+      <span class="bc-sep">›</span>
+      <span class="bc-current">Get a Quote</span>
+    </div>
+  </div>
+
+  <!-- QUOTE SECTION -->
     <div class="container quote-wrapper">
 
       <!-- STEP 1: Choose shipment type -->
@@ -389,8 +353,10 @@
 
       <!-- Brand -->
       <div class="col s12 m4 footer-col">
-        <img src="images/mok-logo.png" alt="Mok Transport Services" class="footer-logo">
-        <h6 class="footer-heading">Mok Transport Services</h6>
+        <div class="footer-logo-wrap">
+          <img src="images/mok-logo.png" alt="Mok Transports Services" class="footer-logo">
+        </div>
+        <h6 class="footer-heading">Mok Transports Services</h6>
         <p class="footer-description">
           A Johannesburg-based logistics company delivering reliable national,
           cross-border and international freight solutions across Southern Africa and beyond.
@@ -408,10 +374,10 @@
         <p><i class="material-icons tiny">location_on</i>12 Jupiter Road, Crown Mines, Johannesburg</p>
         <p><i class="material-icons tiny">phone</i>011 834 6496</p>
         <p><i class="material-icons tiny">email</i>info@moktransports.com</p>
-        <p><i class="material-icons tiny">schedule</i>Mon – Fri: 07:00 – 17:00</p>
+        <p><i class="material-icons tiny">schedule</i>Mon – Fri: 07:30 – 17:00</p>
       </div>
 
-      <!-- Links -->
+      <!-- Quick Links -->
       <div class="col s12 m4 footer-col">
         <h6 class="footer-heading">Quick Links</h6>
         <ul class="footer-links">
@@ -427,7 +393,8 @@
   </div>
 
   <div class="footer-bottom">
-    © 2026 Mok Transport Services (PTY) LTD &nbsp;|&nbsp; All Rights Reserved &nbsp;|&nbsp;
+    &copy; 2026 Mok Transports Services (PTY) LTD &nbsp;&nbsp;|&nbsp;&nbsp;
+    All Rights Reserved &nbsp;&nbsp;|&nbsp;&nbsp;
     <a href="mailto:info@moktransports.com">info@moktransports.com</a>
   </div>
 </footer>
@@ -641,6 +608,5 @@ Reply to customer at: ${email}`;
 </body>
 
 </html>
-
 
 
