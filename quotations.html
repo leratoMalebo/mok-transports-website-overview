@@ -151,7 +151,7 @@
     <div class="slider">
       <ul class="slides">
         <li>
-          <img src="images/mok_van.png">
+          <img src="images/packing_shipment.jpg">
           <div class="caption center-align white-text">
             <h3>Shipment Quotation Form</h3>
             <h5>Complete the form below and we'll prepare your quotation</h5>
@@ -461,92 +461,94 @@
       return lines.join('\n') || '  (no items entered)';
     }
 
-    // ── SUBMIT &mdash; sends email via mailto ───────────────────────
-    function submitQuotation() {
-      const fromCompany = document.getElementById('fromCompany').value.trim();
-      const fromAddress = document.getElementById('fromAddress').value.trim();
-      const fromEmail   = document.getElementById('fromEmail').value.trim();
-      const fromContact = document.getElementById('fromContact').value.trim();
-      const toCompany   = document.getElementById('toCompany').value.trim();
-      const toAddress   = document.getElementById('toAddress').value.trim();
-      const toContact   = document.getElementById('toContact').value.trim();
-      const toEmail     = document.getElementById('toEmail').value.trim();
-      const shipType    = document.querySelector('input[name="shipmentType"]:checked')?.value || 'Not selected';
-      const reason      = document.getElementById('shipmentReason').value || 'Not selected';
-      const colDate     = document.getElementById('collectionDate').value || 'Not specified';
-      const volWt       = document.getElementById('volumetricWeight').textContent;
-      const chargeWt    = document.getElementById('chargeableWeight').textContent;
-      const instructions= document.getElementById('specialInstructions').value.trim();
+    // ── SUBMIT via Formspree (posts directly to info@moktransports.com) ──
+    // SETUP: formspree.io -> free account -> New Form -> email: info@moktransports.com
+    // Copy the Form ID from your form URL and paste below.
+    const FORMSPREE_ID = 'xykrprqy'; // e.g. 'xpwzabcd'
 
-      // Basic validation
+    function submitQuotation() {
+      const fromCompany  = document.getElementById('fromCompany').value.trim();
+      const fromAddress  = document.getElementById('fromAddress').value.trim();
+      const fromEmail    = document.getElementById('fromEmail').value.trim();
+      const fromContact  = document.getElementById('fromContact').value.trim();
+      const toCompany    = document.getElementById('toCompany').value.trim();
+      const toAddress    = document.getElementById('toAddress').value.trim();
+      const toContact    = document.getElementById('toContact').value.trim();
+      const toEmail      = document.getElementById('toEmail').value.trim();
+      const shipType     = document.querySelector('input[name="shipmentType"]:checked')?.value || 'Not selected';
+      const reason       = document.getElementById('shipmentReason').value || 'Not selected';
+      const colDate      = document.getElementById('collectionDate').value || 'Not specified';
+      const volWt        = document.getElementById('volumetricWeight').textContent;
+      const chargeWt     = document.getElementById('chargeableWeight').textContent;
+      const instructions = document.getElementById('specialInstructions').value.trim();
+
       if (!fromCompany || !fromAddress || !fromEmail || !fromContact) {
-        M.toast({ html: 'Please complete all Consignor (From) fields.', classes: 'red darken-2' });
+        M.toast({ html: 'Please complete all From (Consignor) fields.', classes: 'red darken-2' });
         return;
       }
       if (!toCompany || !toAddress || !toContact) {
-        M.toast({ html: 'Please complete all Consignee (To) fields.', classes: 'red darken-2' });
+        M.toast({ html: 'Please complete all To (Consignee) fields.', classes: 'red darken-2' });
         return;
       }
 
       const ref = 'MOK-QT-' + Date.now().toString().slice(-6);
+      const btn = document.getElementById('submitQuoteBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="material-icons left">hourglass_empty</i>Sending...';
 
-      const subject = `New Quotation Request &mdash; ${shipType} &mdash; ${ref}`;
+      const payload = {
+        _subject:              'New Quotation Request - ' + shipType + ' - ' + ref,
+        _replyto:              fromEmail,
+        Reference:             ref,
+        Submitted:             new Date().toLocaleString('en-ZA'),
+        'Sender Name':         fromCompany,
+        'Collection Address':  fromAddress,
+        'Sender Email':        fromEmail,
+        'Sender Phone':        fromContact,
+        'Receiver Name':       toCompany,
+        'Delivery Address':    toAddress,
+        'Receiver Email':      toEmail || 'Not provided',
+        'Receiver Phone':      toContact,
+        'Shipment Type':       shipType,
+        'Shipment Reason':     reason,
+        'Collection Date':     colDate,
+        'Items':               getItemsList(),
+        'Volumetric Weight':   volWt + ' kg',
+        'Chargeable Weight':   chargeWt + ' kg',
+        'Special Instructions': instructions || 'None'
+      };
 
-      const body =
-`QUOTATION REQUEST &mdash; MOK TRANSPORTS SERVICES
-Reference  : ${ref}
-Submitted  : ${new Date().toLocaleString('en-ZA')}
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-FROM (CONSIGNOR / SENDER)
-Company / Name   : ${fromCompany}
-Collection Address: ${fromAddress}
-Email            : ${fromEmail}
-Contact Number   : ${fromContact}
-
-TO (CONSIGNEE / RECEIVER)
-Company / Name   : ${toCompany}
-Delivery Address : ${toAddress}
-Email            : ${toEmail || 'Not provided'}
-Contact Number   : ${toContact}
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-SHIPMENT DETAILS
-Type             : ${shipType}
-Reason           : ${reason}
-Collection Date  : ${colDate}
-
-ITEMS:
-${getItemsList()}
-
-Volumetric Weight : ${volWt} kg
-Chargeable Weight : ${chargeWt} kg
-
-Special Instructions:
-${instructions || 'None'}
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Submitted via moktransports.com
-Please reply to: ${fromEmail}`;
-
-      // Send via mailto &mdash; opens default mail client with everything pre-filled
-      window.location.href =
-        'mailto:info@moktransports.com'
-        + '?subject=' + encodeURIComponent(subject)
-        + '&body='    + encodeURIComponent(body);
-
-      // Show success after brief delay
-      setTimeout(() => {
-        document.getElementById('bookingForm').style.display = 'none';
-        const success = document.getElementById('quoteSuccess');
-        success.style.display = 'block';
-        document.getElementById('quoteRef').textContent = 'Reference: ' + ref;
-        success.scrollIntoView({ behavior: 'smooth' });
-      }, 800);
+      fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(function(res) {
+        if (res.ok) {
+          document.getElementById('bookingForm').style.display = 'none';
+          var s = document.getElementById('quoteSuccess');
+          s.style.display = 'block';
+          document.getElementById('quoteRef').textContent = 'Reference: ' + ref;
+          s.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          throw new Error('Server error ' + res.status);
+        }
+      })
+      .catch(function() {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="material-icons left">send</i>Request Quotation';
+        M.toast({
+          html: 'Could not send. Please email info@moktransports.com or call 011 834 6496.',
+          classes: 'red darken-2',
+          displayLength: 8000
+        });
+      });
     }
   </script>
 
 </body>
 </html>
+
+
 
 
