@@ -1,5 +1,5 @@
 /* ============================================================
-   MOK TRANSPORT SERVICES — MASTER STYLESHEET
+   MOK TRANSPORT SERVICES \2014  MASTER STYLESHEET
    All footer, nav, hero, and component styles live here.
    Do NOT add footer/nav styles inside individual HTML files.
 ============================================================ */
@@ -133,7 +133,7 @@ nav ul li.active > a {
 /* ── CARDS ───────────────────────────────────────────────── */
 .card { border-radius: 12px; }
 
-/* SERVICE CARDS — equal height grid */
+/* SERVICE CARDS \2014  equal height grid */
 .service-card {
   display: flex;
   flex-direction: column;
@@ -424,7 +424,7 @@ nav ul li.active > a {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   FOOTER — SINGLE DEFINITION (used on every page)
+   FOOTER \2014  SINGLE DEFINITION (used on every page)
 ═══════════════════════════════════════════════════════════ */
 .main-footer {
   background: #0D47A1;
@@ -433,7 +433,7 @@ nav ul li.active > a {
   font-size: 14px;
 }
 
-/* Column layout — generous spacing between columns */
+/* Column layout \2014  generous spacing between columns */
 .main-footer .footer-col {
   padding: 0 36px;
   margin-bottom: 40px;
@@ -518,7 +518,7 @@ nav ul li.active > a {
 }
 
 .footer-links a::before {
-  content: "›";
+  content: ""\203A"";
   color: #1565C0;
   font-size: 16px;
   line-height: 1;
@@ -530,7 +530,7 @@ nav ul li.active > a {
   padding-left: 4px;
 }
 
-/* Social icons — hidden per client request */
+/* Social icons \2014  hidden per client request */
 .footer-social { display: none; }
 
 .footer-social a {

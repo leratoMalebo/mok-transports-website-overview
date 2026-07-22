@@ -2,248 +2,551 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Mok Transports | Shipment Booking</title>
-
-   <link rel="icon" type="image/png" href="images/favicon.png">
-
-  <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <title>Mok Transports | Shipment Quotation</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-
   <style>
     .booking-form {
-      padding: 25px;
-      border-radius: 8px;
+      background: #fff;
+      padding: 36px 32px;
+      border-radius: 12px;
+      margin: 32px auto 60px;
+      max-width: 960px;
+      box-shadow: 0 4px 24px rgba(13,71,161,0.08);
     }
-    .logo {
-      max-height: 70px;
-      margin-bottom: 10px;
+    .booking-form h6 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0D47A1;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 28px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e8edf5;
     }
-    table input {
-      margin: 0;
+    .booking-form .logo-header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #e8edf5;
     }
-    .action-buttons .btn {
+    .booking-form .logo-header img { height: 56px; margin-bottom: 8px; }
+    .booking-form .logo-header h5 { color: #0D47A1; font-weight: 700; margin: 0; }
+    .booking-form .logo-header p  { color: #777; font-size: 13px; margin: 4px 0 0; }
+
+    /* Fix Materialize label overlap &mdash; labels float up on focus/fill */
+    .input-field input:focus + label,
+    .input-field input.valid + label,
+    .input-field input:not([value=""]) + label {
+      transform: translateY(-14px) scale(0.8);
+      color: #1565C0;
+    }
+
+    /* Table inputs */
+    .shipment-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+    .shipment-table thead { background: #0D47A1; }
+    .shipment-table thead th {
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-align: left;
+    }
+    .shipment-table tbody tr { border-bottom: 1px solid #e8edf5; }
+    .shipment-table tbody tr:nth-child(even) { background: #f9fafe; }
+    .shipment-table tbody td { padding: 6px 8px; vertical-align: middle; }
+    .shipment-table tbody td input {
+      border: 1px solid #dce3ec;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13px;
       width: 100%;
+      outline: none;
+      font-family: 'Roboto', sans-serif;
+      background: #fff;
+      box-sizing: border-box;
     }
+    .shipment-table tbody td input:focus { border-color: #1565C0; }
+
+    /* Weight summary boxes */
+    .weight-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .weight-box {
+      background: #f0f4ff;
+      border-radius: 8px;
+      padding: 14px 18px;
+      border-left: 3px solid #1565C0;
+    }
+    .weight-box label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #607d8b;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .weight-box .weight-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0D47A1;
+    }
+    .weight-box .weight-unit { font-size: 13px; color: #90a4ae; margin-left: 4px; }
+
+    /* Submit button */
+    .submit-section {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 2px solid #e8edf5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .submit-note { font-size: 12px; color: #90a4ae; display: flex; align-items: center; gap: 6px; }
+    .submit-note i { font-size: 14px; color: #43A047; }
+
+    #quoteSuccess {
+      display: none;
+      background: #f0faf0;
+      border: 1px solid #a5d6a7;
+      border-radius: 10px;
+      padding: 28px;
+      text-align: center;
+      margin-top: 24px;
+    }
+    #quoteSuccess i { font-size: 48px; color: #43A047; }
+    #quoteSuccess h5 { color: #2E7D32; margin: 12px 0 6px; }
+    #quoteSuccess p  { color: #555; font-size: 14px; }
   </style>
 </head>
 
 <body class="grey lighten-4">
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-wrapper">
+      <a href="index.html" class="brand-logo">
+        <img src="images/mok-logo.png" alt="Mok Transports Logo">
+      </a>
+      <ul class="right hide-on-med-and-down">
+        <li><a href="aboutUs.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li class="active"><a href="quote.html">Get a Quote</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
 
   <!-- HERO SLIDER -->
   <section>
     <div class="slider">
       <ul class="slides">
         <li>
-          <img src="images/packing_shipment.jpg">
+          <img src="images/mok_van.png">
           <div class="caption center-align white-text">
-            <h3>Shipment Booking Form</h3>
-            <h5>Complete the form below and we’ll prepare your quotation</h5>
+            <h3>Shipment Quotation Form</h3>
+            <h5>Complete the form below and we'll prepare your quotation</h5>
           </div>
         </li>
       </ul>
     </div>
   </section>
 
-<div class="container white booking-form">
-
-  <div class="center">
-    <img src="images/mok-logo.png" class="logo">
-    <h5>Shipment Booking Form</h5>
-  </div>
-
-  <form id="bookingForm">
-
-    <!-- ================= CONSIGNOR ================= -->
-    <h6>From (Consignor)</h6>
-    <div class="row">
-      <div class="input-field col s6">
-        <input id="fromCompany" required>
-        <label for="fromCompany">Company Name</label>
-      </div>
-      <div class="input-field col s6">
-        <input id="fromAddress" required>
-        <label for="fromAddress">Collection Address</label>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="input-field col s6">
-        <input id="fromEmail" type="email" required>
-        <label for="fromEmail">Email Address</label>
-      </div>
-      <div class="input-field col s6">
-        <input id="fromContact" required>
-        <label for="fromContact">Contact Number</label>
-      </div>
-    </div>
-
-    <!-- ================= CONSIGNEE ================= -->
-    <h6>To (Consignee)</h6>
-    <div class="row">
-      <div class="input-field col s6">
-        <input id="toCompany" required>
-        <label for="toCompany">Company Name</label>
-      </div>
-      <div class="input-field col s6">
-        <input id="toAddress" required>
-        <label for="toAddress">Delivery Address</label>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="input-field col s6">
-        <input id="toEmail" type="email" required>
-        <label for="toEmail">Email Address</label>
-      </div>
-      <div class="input-field col s6">
-        <input id="toContact" required>
-        <label for="toContact">Contact Number</label>
-      </div>
-    </div>
-
-    <!-- ================= SHIPMENT TYPE ================= -->
-    <h6>Shipment Type</h6>
-    <p><label><input name="shipmentType" type="radio" value="Documents"><span>Documents</span></label></p>
-    <p><label><input name="shipmentType" type="radio" value="Package"><span>Package</span></label></p>
-    <p><label><input name="shipmentType" type="radio" value="Sample"><span>Sample</span></label></p>
-
-    <div class="input-field">
-      <select id="shipmentReason">
-        <option value="" disabled selected>Select shipment reason</option>
-      </select>
-      <label>Shipment Reason</label>
-    </div>
-
-    <!-- ================= SHIPMENT DETAILS TABLE ================= -->
-    <h6>Shipment Details</h6>
-
-    <table class="striped">
-      <thead>
-        <tr>
-          <th>Qty</th>
-          <th>Description</th>
-          <th>Actual Weight (kg)</th>
-          <th>Distance (km)</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody id="shipmentTable">
-        <tr>
-          <td><input type="number" value="1" min="1"></td>
-          <td><input type="text"></td>
-          <td><input type="number" class="actualWeight" oninput="calculateWeights()"></td>
-          <td><input type="number"></td>
-          <td>
-            <button type="button" class="btn red btn-small" onclick="removeRow(this)">
-              <i class="material-icons">delete</i>
-            </button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <br>
-    <button type="button" class="btn grey" onclick="addRow()">
-      <i class="material-icons left">add</i>Add Item
-    </button>
-
-    <!-- ================= DIMENSIONS ================= -->
-    <h6>Dimensions (cm)</h6>
-    <div class="row">
-      <div class="input-field col s4">
-        <input id="length" type="number" oninput="calculateWeights()">
-        <label for="length">Length</label>
-      </div>
-      <div class="input-field col s4">
-        <input id="width" type="number" oninput="calculateWeights()">
-        <label for="width">Width</label>
-      </div>
-      <div class="input-field col s4">
-        <input id="height" type="number" oninput="calculateWeights()">
-        <label for="height">Height</label>
-      </div>
-    </div>
-
-    <!-- ================= WEIGHTS ================= -->
-    <div class="row">
-      <div class="input-field col s6">
-        <input id="volumetricWeight" readonly>
-        <label class="active">Volumetric Weight (kg)</label>
-      </div>
-      <div class="input-field col s6">
-        <input id="chargeableWeight" readonly>
-        <label class="active">Chargeable Weight (kg)</label>
-      </div>
-    </div>
-
-    <!-- ================= ACTION BUTTONS ================= -->
-      
-      <div class="col s4">
-        <button type="button" class="btn green" onclick="createInvoice()">Get Quotation</button>
-      </div>
-    </div>
-
-  </form>
-</div>
-
-<footer class="main-footer">
+  <!-- FORM -->
   <div class="container">
-    <div class="row">
+    <div class="booking-form">
 
-      <!-- Brand -->
-      <div class="col s12 m4 footer-col">
-        <div class="footer-logo-wrap">
-          <img src="images/mok-logo.png" alt="Mok Transports Services" class="footer-logo">
+      <div class="logo-header">
+        <img src="images/mok-logo.png" alt="Mok Transports">
+        <h5>Shipment Quotation Request</h5>
+        <p>Fill in all details accurately &mdash; we'll respond with a formal quote within 2 business hours</p>
+      </div>
+
+      <form id="bookingForm">
+
+        <!-- FROM -->
+        <h6>From (Consignor / Sender)</h6>
+        <div class="row">
+          <div class="input-field col s12 m6">
+            <input type="text" id="fromCompany" required>
+            <label for="fromCompany">Company / Sender Name</label>
+          </div>
+          <div class="input-field col s12 m6">
+            <input type="text" id="fromAddress" required>
+            <label for="fromAddress">Collection Address</label>
+          </div>
         </div>
-        <h6 class="footer-heading">Mok Transports Services</h6>
-        <p class="footer-description">
-          A Johannesburg-based logistics company delivering reliable national,
-          cross-border and international freight solutions across Southern Africa and beyond.
-        </p>
-      </div>
+        <div class="row">
+          <div class="input-field col s12 m6">
+            <input type="email" id="fromEmail" required>
+            <label for="fromEmail">Email Address</label>
+          </div>
+          <div class="input-field col s12 m6">
+            <input type="tel" id="fromContact" required>
+            <label for="fromContact">Contact Number</label>
+          </div>
+        </div>
 
-      <!-- Contact -->
-      <div class="col s12 m4 footer-col">
-        <h6 class="footer-heading">Contact Us</h6>
-        <p><i class="material-icons tiny">location_on</i>12 Jupiter Road, Crown Mines, Johannesburg</p>
-        <p><i class="material-icons tiny">phone</i>011 834 6496</p>
-        <p><i class="material-icons tiny">email</i>info@moktransports.com</p>
-        <p><i class="material-icons tiny">schedule</i>Mon – Fri: 07:30 – 17:00</p>
-      </div>
+        <!-- TO -->
+        <h6>To (Consignee / Receiver)</h6>
+        <div class="row">
+          <div class="input-field col s12 m6">
+            <input type="text" id="toCompany" required>
+            <label for="toCompany">Company / Receiver Name</label>
+          </div>
+          <div class="input-field col s12 m6">
+            <input type="text" id="toAddress" required>
+            <label for="toAddress">Delivery Address</label>
+          </div>
+        </div>
+        <div class="row">
+          <div class="input-field col s12 m6">
+            <input type="email" id="toEmail">
+            <label for="toEmail">Email Address</label>
+          </div>
+          <div class="input-field col s12 m6">
+            <input type="tel" id="toContact" required>
+            <label for="toContact">Contact Number</label>
+          </div>
+        </div>
 
-      <!-- Quick Links -->
-      <div class="col s12 m4 footer-col">
-        <h6 class="footer-heading">Quick Links</h6>
-        <ul class="footer-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="aboutUs.html">About Us</a></li>
-          <li><a href="services.html">Our Services</a></li>
-          <li class="active"><a href="quote.html">Get a Quote</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
+        <!-- SHIPMENT TYPE -->
+        <h6>Shipment Type</h6>
+        <div class="row" style="margin-bottom:0;">
+          <div class="col s12 m4">
+            <label><input name="shipmentType" type="radio" value="Documents"><span>Documents</span></label>
+          </div>
+          <div class="col s12 m4">
+            <label><input name="shipmentType" type="radio" value="Package"><span>Package / Parcel</span></label>
+          </div>
+          <div class="col s12 m4">
+            <label><input name="shipmentType" type="radio" value="Sample"><span>Sample / Prototype</span></label>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:16px;">
+          <div class="input-field col s12 m6">
+            <select id="shipmentReason">
+              <option value="" disabled selected>Select shipment reason</option>
+            </select>
+            <label>Shipment Reason</label>
+          </div>
+          <div class="input-field col s12 m6">
+            <input type="date" id="collectionDate">
+            <label for="collectionDate" class="active">Preferred Collection Date</label>
+          </div>
+        </div>
+
+        <!-- SHIPMENT DETAILS TABLE -->
+        <h6>Shipment Details</h6>
+        <table class="shipment-table">
+          <thead>
+            <tr>
+              <th style="width:10%">Qty</th>
+              <th style="width:40%">Description of Goods</th>
+              <th style="width:20%">Weight (kg)</th>
+              <th style="width:20%">Declared Value (R)</th>
+              <th style="width:10%"></th>
+            </tr>
+          </thead>
+          <tbody id="shipmentTable">
+            <tr>
+              <td><input type="number" value="1" min="1" class="item-qty"></td>
+              <td><input type="text" placeholder="e.g. Electronic equipment"></td>
+              <td><input type="number" placeholder="0.00" class="actualWeight" oninput="calculateWeights()"></td>
+              <td><input type="number" placeholder="0.00" class="declaredValue"></td>
+              <td>
+                <button type="button" class="btn red btn-small waves-effect" onclick="removeRow(this)">
+                  <i class="material-icons">delete</i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <button type="button" class="btn blue lighten-1 waves-effect" onclick="addRow()" style="margin-bottom:20px;">
+          <i class="material-icons left">add</i>Add Item
+        </button>
+
+        <!-- DIMENSIONS -->
+        <h6>Package Dimensions (cm) &mdash; largest item</h6>
+        <div class="row">
+          <div class="input-field col s12 m4">
+            <input type="number" id="length" oninput="calculateWeights()" placeholder=" ">
+            <label for="length" class="active">Length (cm)</label>
+          </div>
+          <div class="input-field col s12 m4">
+            <input type="number" id="width" oninput="calculateWeights()" placeholder=" ">
+            <label for="width" class="active">Width (cm)</label>
+          </div>
+          <div class="input-field col s12 m4">
+            <input type="number" id="height" oninput="calculateWeights()" placeholder=" ">
+            <label for="height" class="active">Height (cm)</label>
+          </div>
+        </div>
+
+        <!-- WEIGHT SUMMARY -->
+        <div class="weight-summary">
+          <div class="weight-box">
+            <label>Volumetric Weight</label>
+            <span class="weight-val" id="volumetricWeight">0.00</span>
+            <span class="weight-unit">kg</span>
+          </div>
+          <div class="weight-box">
+            <label>Chargeable Weight</label>
+            <span class="weight-val" id="chargeableWeight" style="color:#c62828;">0.00</span>
+            <span class="weight-unit">kg</span>
+          </div>
+        </div>
+
+        <!-- SPECIAL INSTRUCTIONS -->
+        <div class="input-field" style="margin-top:24px;">
+          <textarea id="specialInstructions" class="materialize-textarea" style="min-height:80px;"></textarea>
+          <label for="specialInstructions">Special Instructions / Handling Requirements</label>
+        </div>
+
+        <!-- SUBMIT -->
+        <div class="submit-section">
+          <div class="submit-note">
+            <i class="material-icons">lock</i>
+            Your information is kept confidential &mdash; we respond within 2 business hours
+          </div>
+          <button type="button" id="submitQuoteBtn" onclick="submitQuotation()"
+            class="btn-large blue darken-3 white-text waves-effect waves-light"
+            style="font-weight:600; letter-spacing:0.5px; min-width:220px;">
+            <i class="material-icons left">send</i>Request Quotation
+          </button>
+        </div>
+
+      </form>
+
+      <!-- SUCCESS -->
+      <div id="quoteSuccess">
+        <i class="material-icons">check_circle</i>
+        <h5>Quotation Request Sent!</h5>
+        <p>Your shipment details have been sent to <strong>info@moktransports.com</strong>.<br>
+           We will review and respond with a formal quote within <strong>2 business hours</strong>.</p>
+        <p id="quoteRef" style="font-weight:700; color:#0D47A1; font-size:16px; margin-top:10px;"></p>
+        <a href="index.html" class="btn blue darken-3" style="margin-top:16px;">Back to Home</a>
       </div>
 
     </div>
   </div>
-  <div class="footer-bottom">
-    &copy; 2026 Mok Transports Services (PTY) LTD &nbsp;&nbsp;|&nbsp;&nbsp;
-    All Rights Reserved &nbsp;&nbsp;|&nbsp;&nbsp;
-    <a href="mailto:info@moktransports.com">info@moktransports.com</a>
-  </div>
-</footer>
 
+  <footer class="main-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col s12 m4 footer-col">
+          <div class="footer-logo-wrap">
+            <img src="images/mok-logo.png" alt="Mok Transports Services" class="footer-logo">
+          </div>
+          <h6 class="footer-heading">Mok Transports Services</h6>
+          <p class="footer-description">
+            A Johannesburg-based logistics company delivering reliable national,
+            cross-border and international freight solutions across Southern Africa and beyond.
+          </p>
+        </div>
+        <div class="col s12 m4 footer-col">
+          <h6 class="footer-heading">Contact Us</h6>
+          <p><i class="material-icons tiny">location_on</i>12 Jupiter Road, Crown Mines, Johannesburg</p>
+          <p><i class="material-icons tiny">phone</i>011 834 6496</p>
+          <p><i class="material-icons tiny">email</i>info@moktransports.com</p>
+          <p><i class="material-icons tiny">schedule</i>Mon &ndash; Fri: 07:30 &ndash; 17:00</p>
+        </div>
+        <div class="col s12 m4 footer-col">
+          <h6 class="footer-heading">Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutUs.html">About Us</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="quote.html">Get a Quote</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Mok Transports Services (PTY) LTD &nbsp;&nbsp;|&nbsp;&nbsp;
+      All Rights Reserved &nbsp;&nbsp;|&nbsp;&nbsp;
+      <a href="mailto:info@moktransports.com">info@moktransports.com</a>
+    </div>
+  </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
   <script>
+    // ── INIT ──────────────────────────────────────────────────
     document.addEventListener('DOMContentLoaded', function () {
       M.Slider.init(document.querySelectorAll('.slider'), {
         height: 440, indicators: false, interval: 8000
       });
+      M.FormSelect.init(document.querySelectorAll('select'));
+      M.updateTextFields(); // fix label positions on load
+
+      // Shipment type radio &rarr; populate reason dropdown
+      const shipmentReasons = {
+        Documents: ['Commercial Invoice', 'Contract / Agreement', 'Passport / ID', 'Legal Papers', 'Other'],
+        Package:   ['Commercial Goods', 'Personal Effects', 'Gift', 'Return / Repair', 'Other'],
+        Sample:    ['Non-Commercial Sample', 'Product Prototype', 'Test / Lab Sample', 'Other']
+      };
+
+      document.querySelectorAll('input[name="shipmentType"]').forEach(radio => {
+        radio.addEventListener('change', function () {
+          const sel = document.getElementById('shipmentReason');
+          sel.innerHTML = '<option value="" disabled selected>Select shipment reason</option>';
+          shipmentReasons[this.value].forEach(r => {
+            const o = document.createElement('option');
+            o.value = r; o.textContent = r; sel.appendChild(o);
+          });
+          M.FormSelect.init(sel);
+        });
+      });
     });
+
+    // ── TABLE ROWS ────────────────────────────────────────────
+    function addRow() {
+      const tbody = document.getElementById('shipmentTable');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input type="number" value="1" min="1" class="item-qty"></td>
+        <td><input type="text" placeholder="e.g. Clothing, machinery&hellip;"></td>
+        <td><input type="number" placeholder="0.00" class="actualWeight" oninput="calculateWeights()"></td>
+        <td><input type="number" placeholder="0.00" class="declaredValue"></td>
+        <td>
+          <button type="button" class="btn red btn-small waves-effect" onclick="removeRow(this)">
+            <i class="material-icons">delete</i>
+          </button>
+        </td>`;
+      tbody.appendChild(tr);
+    }
+
+    function removeRow(btn) {
+      const rows = document.querySelectorAll('#shipmentTable tr');
+      if (rows.length > 1) { btn.closest('tr').remove(); calculateWeights(); }
+    }
+
+    function calculateWeights() {
+      let totalActual = 0;
+      document.querySelectorAll('.actualWeight').forEach(i => {
+        totalActual += Number(i.value) || 0;
+      });
+      const l = Number(document.getElementById('length').value) || 0;
+      const w = Number(document.getElementById('width').value)  || 0;
+      const h = Number(document.getElementById('height').value) || 0;
+      const vol = (l * w * h) / 5000;
+      const chargeable = Math.max(totalActual, vol);
+      document.getElementById('volumetricWeight').textContent = vol.toFixed(2);
+      document.getElementById('chargeableWeight').textContent = chargeable.toFixed(2);
+    }
+
+    // ── COLLECT ITEMS ─────────────────────────────────────────
+    function getItemsList() {
+      const rows = document.querySelectorAll('#shipmentTable tr');
+      let lines = [];
+      rows.forEach((row, i) => {
+        const qty   = row.querySelector('.item-qty')?.value || '1';
+        const desc  = row.querySelectorAll('input')[1]?.value || '';
+        const wt    = row.querySelector('.actualWeight')?.value || '0';
+        const val   = row.querySelector('.declaredValue')?.value || '';
+        if (desc) lines.push(`  Item ${i+1}: Qty=${qty}, Desc="${desc}", Weight=${wt}kg${val ? ', Value=R'+val : ''}`);
+      });
+      return lines.join('\n') || '  (no items entered)';
+    }
+
+    // ── SUBMIT &mdash; sends email via mailto ───────────────────────
+    function submitQuotation() {
+      const fromCompany = document.getElementById('fromCompany').value.trim();
+      const fromAddress = document.getElementById('fromAddress').value.trim();
+      const fromEmail   = document.getElementById('fromEmail').value.trim();
+      const fromContact = document.getElementById('fromContact').value.trim();
+      const toCompany   = document.getElementById('toCompany').value.trim();
+      const toAddress   = document.getElementById('toAddress').value.trim();
+      const toContact   = document.getElementById('toContact').value.trim();
+      const toEmail     = document.getElementById('toEmail').value.trim();
+      const shipType    = document.querySelector('input[name="shipmentType"]:checked')?.value || 'Not selected';
+      const reason      = document.getElementById('shipmentReason').value || 'Not selected';
+      const colDate     = document.getElementById('collectionDate').value || 'Not specified';
+      const volWt       = document.getElementById('volumetricWeight').textContent;
+      const chargeWt    = document.getElementById('chargeableWeight').textContent;
+      const instructions= document.getElementById('specialInstructions').value.trim();
+
+      // Basic validation
+      if (!fromCompany || !fromAddress || !fromEmail || !fromContact) {
+        M.toast({ html: 'Please complete all Consignor (From) fields.', classes: 'red darken-2' });
+        return;
+      }
+      if (!toCompany || !toAddress || !toContact) {
+        M.toast({ html: 'Please complete all Consignee (To) fields.', classes: 'red darken-2' });
+        return;
+      }
+
+      const ref = 'MOK-QT-' + Date.now().toString().slice(-6);
+
+      const subject = `New Quotation Request &mdash; ${shipType} &mdash; ${ref}`;
+
+      const body =
+`QUOTATION REQUEST &mdash; MOK TRANSPORTS SERVICES
+Reference  : ${ref}
+Submitted  : ${new Date().toLocaleString('en-ZA')}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+FROM (CONSIGNOR / SENDER)
+Company / Name   : ${fromCompany}
+Collection Address: ${fromAddress}
+Email            : ${fromEmail}
+Contact Number   : ${fromContact}
+
+TO (CONSIGNEE / RECEIVER)
+Company / Name   : ${toCompany}
+Delivery Address : ${toAddress}
+Email            : ${toEmail || 'Not provided'}
+Contact Number   : ${toContact}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SHIPMENT DETAILS
+Type             : ${shipType}
+Reason           : ${reason}
+Collection Date  : ${colDate}
+
+ITEMS:
+${getItemsList()}
+
+Volumetric Weight : ${volWt} kg
+Chargeable Weight : ${chargeWt} kg
+
+Special Instructions:
+${instructions || 'None'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Submitted via moktransports.com
+Please reply to: ${fromEmail}`;
+
+      // Send via mailto &mdash; opens default mail client with everything pre-filled
+      window.location.href =
+        'mailto:info@moktransports.com'
+        + '?subject=' + encodeURIComponent(subject)
+        + '&body='    + encodeURIComponent(body);
+
+      // Show success after brief delay
+      setTimeout(() => {
+        document.getElementById('bookingForm').style.display = 'none';
+        const success = document.getElementById('quoteSuccess');
+        success.style.display = 'block';
+        document.getElementById('quoteRef').textContent = 'Reference: ' + ref;
+        success.scrollIntoView({ behavior: 'smooth' });
+      }, 800);
+    }
   </script>
-<script src="assests/booking.js"></script>
+
 </body>
 </html>
+
 

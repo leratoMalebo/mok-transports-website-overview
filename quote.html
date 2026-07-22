@@ -2,7 +2,8 @@
 <html lang="en">
 
 <head>
-    <title>Get a Quote | Mok Transports Services</title>
+  <meta charset="UTF-8">
+    <title>Get a Quote | Mok Transport Services</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
      <link rel="icon" type="image/png" href="images/favicon.png">
@@ -86,7 +87,7 @@
               <div class="service-option-card" onclick="showTruckForm()" style="width:100%;">
                 <i class="material-icons">local_shipping</i>
                 <h6>Truck Freight</h6>
-                <p>Full or part loads — heavy haulage, pallets and bulk cargo across South Africa</p>
+                <p>Full or part loads &mdash; heavy haulage, pallets and bulk cargo across South Africa</p>
                 <button class="btn blue darken-3 white-text" style="width:100%;">Select</button>
               </div>
             </div>
@@ -161,7 +162,7 @@
             <button onclick="backToStep1()" class="btn-flat blue-text" style="padding:0; min-width:0;">
               <i class="material-icons">arrow_back</i>
             </button>
-            <h5 class="blue-text text-darken-3" style="margin:0;">Domestic Shipment — South Africa</h5>
+            <h5 class="blue-text text-darken-3" style="margin:0;">Domestic Shipment &mdash; South Africa</h5>
           </div>
 
           <div class="row">
@@ -228,7 +229,7 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
                   <div>
                     <div style="font-size:11px; color:#666; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">Estimated Distance</div>
-                    <div class="distance-value"><span id="distKm">—</span></div>
+                    <div class="distance-value"><span id="distKm">&mdash;</span></div>
                     <div class="distance-unit">kilometres</div>
                     <div class="duration-text" id="distDuration"></div>
                   </div>
@@ -365,7 +366,7 @@
         <p><i class="material-icons tiny">location_on</i>12 Jupiter Road, Crown Mines, Johannesburg</p>
         <p><i class="material-icons tiny">phone</i>011 834 6496</p>
         <p><i class="material-icons tiny">email</i>info@moktransports.com</p>
-        <p><i class="material-icons tiny">schedule</i>Mon – Fri: 07:30 – 17:00</p>
+        <p><i class="material-icons tiny">schedule</i>Mon &ndash; Fri: 07:30 &ndash; 17:00</p>
       </div>
 
       <!-- Quick Links -->
@@ -490,9 +491,9 @@
 
             if (typeof google === "undefined") {
                 // Fallback: just show a prompt without real distance
-                document.getElementById('distKm').textContent   = '—';
+                document.getElementById('distKm').textContent   = '&mdash;';
                 document.getElementById('distDuration').textContent = 'Distance calculation unavailable offline.';
-                document.getElementById('routeSummary').textContent = from + ' → ' + to;
+                document.getElementById('routeSummary').textContent = from + ' &rarr; ' + to;
                 document.getElementById('distanceResult').classList.remove('hidden');
                 return;
             }
@@ -517,7 +518,7 @@
                     const dur = el.duration.text;
                     document.getElementById('distKm').textContent       = km;
                     document.getElementById('distDuration').textContent = 'Estimated driving time: ' + dur;
-                    document.getElementById('routeSummary').textContent = from + ' → ' + to;
+                    document.getElementById('routeSummary').textContent = from + ' &rarr; ' + to;
                     document.getElementById('distanceResult').classList.remove('hidden');
                 } else {
                     M.toast({ html: 'Could not calculate distance. Please check the city names.', classes: 'red' });
@@ -551,7 +552,7 @@
 
             const ref = 'MOK-TRK-' + Date.now().toString().slice(-6);
 
-            const subject = 'New Truck Freight Quote Request — ' + from + ' to ' + to;
+            const subject = 'New Truck Freight Quote Request &mdash; ' + from + ' to ' + to;
             const body =
 `NEW TRUCK FREIGHT QUOTE REQUEST
 Reference : ${ref}
@@ -605,5 +606,11 @@ Reply to customer at: ${email}`;
 </body>
 
 </html>
+
+
+
+
+
+
 
 
