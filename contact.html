@@ -2,231 +2,223 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <title>Contact Us | Mok Transport Services</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <link rel="icon" type="image/png" href="images/favicon.png">
-
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <title>Contact Us | Mok Transport Services</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <!-- NAV -->
-    <nav>
-        <div class="nav-wrapper">
-            <a href="index.html" class="brand-logo">
-                <img src="images/mok-logo.png" alt="Mok Transports Logo">
-            </a>
-            <ul class="right hide-on-med-and-down">
-                <li><a href="aboutUs.html">About</a></li>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="quote.html">Get a Quote</a></li>
-                <li class="active"><a href="contact.html">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+  <!-- NAV -->
+  <nav>
+    <div class="nav-wrapper">
+      <a href="index.html" class="brand-logo">
+        <img src="images/mok-logo.png" alt="Mok Transports Logo">
+      </a>
+      <ul class="right hide-on-med-and-down">
+        <li><a href="aboutUs.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="quote.html">Get a Quote</a></li>
+        <li class="active"><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
 
-    <!-- HERO SLIDER -->
-    <section>
-        <div class="slider">
-            <ul class="slides">
-                <li>
-                    <img src="images/isuzu_trucks.jpg">
-                    <div class="caption center-align white-text">
-                        <h3>Contact Mok Transports Services</h3>
-                        <h5>We'd love to hear from you — we respond within 2 business hours</h5>
-                    </div>
-                </li>
-            </ul>
-        </div>
-    </section>
+  <!-- HERO SLIDER -->
+  <section>
+    <div class="slider">
+      <ul class="slides">
+        <li>
+          <img src="images/Blue_truck.jpg">
+          <div class="caption center-align white-text">
+            <h3>Contact Mok Transports Services</h3>
+            <h5>We&rsquo;d love to hear from you &mdash; we respond within 2 business hours</h5>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-    <!-- CONTACT SECTION -->
-    <section class="section-padding">
-        <div class="container">
-            <div class="row">
-                <div class="col s12 m8 offset-m2">
-                    <div class="card contact-card">
-                        <div class="card-content">
-                            <h5 style="margin-bottom:24px;">Send Us a Message</h5>
+  <!-- CONTACT SECTION -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="row">
+        <div class="col s12 m8 offset-m2">
+          <div class="card contact-card">
+            <div class="card-content">
+              <h5 style="margin-bottom:24px; color:#0D47A1; font-weight:700;">Send Us a Message</h5>
 
-                            <div class="input-field">
-                                <input type="text" id="contact_name" required>
-                                <label for="contact_name">Full Name</label>
-                            </div>
+              <div class="input-field">
+                <input type="text" id="contact_name">
+                <label for="contact_name">Full Name *</label>
+              </div>
 
-                            <div class="input-field">
-                                <input type="email" id="contact_email" required>
-                                <label for="contact_email">Email Address</label>
-                            </div>
+              <div class="input-field">
+                <input type="email" id="contact_email">
+                <label for="contact_email">Email Address *</label>
+              </div>
 
-                            <div class="input-field">
-                                <input type="text" id="contact_phone">
-                                <label for="contact_phone">Phone Number</label>
-                            </div>
+              <div class="input-field">
+                <input type="tel" id="contact_phone">
+                <label for="contact_phone">Phone Number</label>
+              </div>
 
-                            <div class="input-field">
-                                <input type="text" id="contact_subject" required>
-                                <label for="contact_subject">Subject</label>
-                            </div>
+              <div class="input-field">
+                <input type="text" id="contact_subject">
+                <label for="contact_subject">Subject *</label>
+              </div>
 
-                            <div class="input-field">
-                                <textarea id="contact_message" class="materialize-textarea contact-textarea"
-                                    required></textarea>
-                                <label for="contact_message">Describe Your Inquiry</label>
-                            </div>
+              <div class="input-field">
+                <textarea id="contact_message" class="materialize-textarea contact-textarea"></textarea>
+                <label for="contact_message">Your Message *</label>
+              </div>
 
-                            <!-- Status messages -->
-                            <div id="contact_success" style="display:none;" class="card-panel green lighten-4"
-                                style="border-radius:8px;">
-                                <i class="material-icons"
-                                    style="vertical-align:middle;color:#2e7d32;margin-right:8px;">check_circle</i>
-                                <span style="color:#2e7d32;font-weight:500;">Message sent successfully! We'll be in
-                                    touch within 2 business hours.</span>
-                            </div>
+              <!-- Success message -->
+              <div id="contact_success" style="display:none;" class="card-panel green lighten-4">
+                <i class="material-icons" style="vertical-align:middle; color:#2e7d32; margin-right:8px;">check_circle</i>
+                <span style="color:#2e7d32; font-weight:500;">Message sent! We will be in touch within 2 business hours.</span>
+              </div>
 
-                            <div id="contact_error" style="display:none;" class="card-panel red lighten-4"
-                                style="border-radius:8px;">
-                                <i class="material-icons"
-                                    style="vertical-align:middle;color:#c62828;margin-right:8px;">error</i>
-                                <span style="color:#c62828;font-weight:500;">Something went wrong. Please call us on
-                                    <strong>011 834 6496</strong> or email <strong>info@moktransports.com</strong>
-                                    directly.</span>
-                            </div>
+              <!-- Error message -->
+              <div id="contact_error" style="display:none;" class="card-panel red lighten-4">
+                <i class="material-icons" style="vertical-align:middle; color:#c62828; margin-right:8px;">error</i>
+                <span style="color:#c62828; font-weight:500;">Could not send. Please call <strong>011 834 6496</strong> or email <strong>info@moktransports.com</strong> directly.</span>
+              </div>
 
-                            <button id="contact_btn" onclick="submitContact()"
-                                class="btn blue darken-3 waves-effect waves-light"
-                                style="margin-top:12px; width:100%; height:46px; font-size:15px; font-weight:600; letter-spacing:0.5px;">
-                                <i class="material-icons left">send</i>Submit Inquiry
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- GOOGLE MAP -->
-    <section>
-        <iframe src="https://www.google.com/maps?q=12+Jupiter+Road+Crown+Mines+Johannesburg&output=embed" width="100%"
-            height="350" style="border:0;" allowfullscreen="" loading="lazy">
-        </iframe>
-    </section>
-
-    <footer class="main-footer">
-        <div class="container">
-            <div class="row">
-
-                <!-- Brand -->
-                <div class="col s12 m4 footer-col">
-                    <div class="footer-logo-wrap">
-                        <img src="images/mok-logo.png" alt="Mok Transports Services" class="footer-logo">
-                    </div>
-                    <h6 class="footer-heading">Mok Transports Services</h6>
-                    <p class="footer-description">
-                        A Johannesburg-based logistics company delivering reliable national,
-                        cross-border and international freight solutions across Southern Africa and beyond.
-                    </p>
-                </div>
-
-                <!-- Contact -->
-                <div class="col s12 m4 footer-col">
-                    <h6 class="footer-heading">Contact Us</h6>
-                    <p><i class="material-icons tiny">location_on</i>12 Jupiter Road, Crown Mines, Johannesburg</p>
-                    <p><i class="material-icons tiny">phone</i>011 834 6496</p>
-                    <p><i class="material-icons tiny">email</i>info@moktransports.com</p>
-                    <p><i class="material-icons tiny">schedule</i>Mon &ndash; Fri: 07:30 &ndash; 17:00</p>
-                </div>
-
-                <!-- Quick Links -->
-                <div class="col s12 m4 footer-col">
-                    <h6 class="footer-heading">Quick Links</h6>
-                    <ul class="footer-links">
-                        <li class="active"><a href="index.html">Home</a></li>
-                        <li><a href="aboutUs.html">About Us</a></li>
-                        <li><a href="services.html">Our Services</a></li>
-                        <li><a href="quote.html">Get a Quote</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
+              <button id="contact_btn" onclick="submitContact()"
+                class="btn blue darken-3 waves-effect waves-light"
+                style="margin-top:16px; width:100%; height:46px; font-size:15px; font-weight:600; letter-spacing:0.5px;">
+                <i class="material-icons left">send</i>Submit Inquiry
+              </button>
 
             </div>
+          </div>
         </div>
-        <div class="footer-bottom">
-            &copy; 2026 Mok Transports Services (PTY) LTD &nbsp;&nbsp;|&nbsp;&nbsp;
-            All Rights Reserved &nbsp;&nbsp;|&nbsp;&nbsp;
-            <a href="mailto:info@moktransports.com">info@moktransports.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOOGLE MAP -->
+  <section>
+    <iframe
+      src="https://www.google.com/maps?q=12+Jupiter+Road+Crown+Mines+Johannesburg&output=embed"
+      width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy">
+    </iframe>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="row">
+
+        <div class="col s12 m4 footer-col">
+          <div class="footer-logo-wrap">
+            <img src="images/mok-logo.png" alt="Mok Transports Services" class="footer-logo">
+          </div>
+          <h6 class="footer-heading">Mok Transports Services</h6>
+          <p class="footer-description">
+            A Johannesburg-based logistics company delivering reliable national,
+            cross-border and international freight solutions across Southern Africa and beyond.
+          </p>
         </div>
-    </footer>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            M.Slider.init(document.querySelectorAll('.slider'), {
-                height: 440, indicators: false, interval: 8000
-            });
-        });
 
-        // FORMSPREE_ID: formspree.io -> free account -> New Form -> email: info@moktransports.com
-        const CONTACT_FORMSPREE_ID = 'xykrprqy'; // e.g. 'xpwzabcd'
+        <div class="col s12 m4 footer-col">
+          <h6 class="footer-heading">Contact Us</h6>
+          <p><i class="material-icons tiny">location_on</i>12 Jupiter Road, Crown Mines, Johannesburg</p>
+          <p><i class="material-icons tiny">phone</i>011 834 6496</p>
+          <p><i class="material-icons tiny">email</i>info@moktransports.com</p>
+          <p><i class="material-icons tiny">schedule</i>Mon &ndash; Fri: 07:30 &ndash; 17:00</p>
+        </div>
 
-        function submitContact() {
-            var name = document.getElementById('contact_name').value.trim();
-            var email = document.getElementById('contact_email').value.trim();
-            var phone = document.getElementById('contact_phone').value.trim();
-            var subject = document.getElementById('contact_subject').value.trim();
-            var message = document.getElementById('contact_message').value.trim();
+        <div class="col s12 m4 footer-col">
+          <h6 class="footer-heading">Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutUs.html">About Us</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="quote.html">Get a Quote</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
 
-            if (!name || !email || !subject || !message) {
-                M.toast({ html: 'Please fill in all required fields.', classes: 'red darken-2' });
-                return;
-            }
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Mok Transports Services (PTY) LTD &nbsp;&nbsp;|&nbsp;&nbsp;
+      All Rights Reserved &nbsp;&nbsp;|&nbsp;&nbsp;
+      <a href="mailto:info@moktransports.com">info@moktransports.com</a>
+    </div>
+  </footer>
 
-            var btn = document.getElementById('contact_btn');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="material-icons left">hourglass_empty</i>Sending...';
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      M.Slider.init(document.querySelectorAll('.slider'), {
+        height: 440, indicators: false, interval: 8000
+      });
+    });
 
-            var payload = {
-                _subject: 'Website Inquiry: ' + subject,
-                _replyto: email,
-                'Full Name': name,
-                'Email': email,
-                'Phone': phone || 'Not provided',
-                'Subject': subject,
-                'Message': message
-            };
+    const CONTACT_FORMSPREE_ID = 'xykrprqy';
 
-            fetch('https://formspree.io/f/' + CONTACT_FORMSPREE_ID, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify(payload)
-            })
-                .then(function (res) {
-                    if (res.ok) {
-                        document.getElementById('contact_success').style.display = 'block';
-                        document.getElementById('contact_error').style.display = 'none';
-                        btn.style.display = 'none';
-                        ['contact_name', 'contact_email', 'contact_phone',
-                            'contact_subject', 'contact_message'].forEach(function (id) {
-                                document.getElementById(id).value = '';
-                            });
-                        M.updateTextFields();
-                    } else {
-                        throw new Error('error');
-                    }
-                })
-                .catch(function () {
-                    btn.disabled = false;
-                    btn.innerHTML = '<i class="material-icons left">send</i>Submit Inquiry';
-                    document.getElementById('contact_error').style.display = 'block';
-                });
+    function submitContact() {
+      var name    = document.getElementById('contact_name').value.trim();
+      var email   = document.getElementById('contact_email').value.trim();
+      var phone   = document.getElementById('contact_phone').value.trim();
+      var subject = document.getElementById('contact_subject').value.trim();
+      var message = document.getElementById('contact_message').value.trim();
+
+      if (!name || !email || !subject || !message) {
+        M.toast({ html: 'Please fill in all required fields.', classes: 'red darken-2' });
+        return;
+      }
+
+      var btn = document.getElementById('contact_btn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="material-icons left">hourglass_empty</i>Sending...';
+
+      var payload = {
+        _subject:     'Website Inquiry: ' + subject,
+        _replyto:     email,
+        'Full Name':  name,
+        'Email':      email,
+        'Phone':      phone || 'Not provided',
+        'Subject':    subject,
+        'Message':    message
+      };
+
+      fetch('https://formspree.io/f/' + CONTACT_FORMSPREE_ID, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(function(res) {
+        if (res.ok) {
+          document.getElementById('contact_success').style.display = 'block';
+          document.getElementById('contact_error').style.display   = 'none';
+          btn.style.display = 'none';
+          ['contact_name','contact_email','contact_phone',
+           'contact_subject','contact_message'].forEach(function(id) {
+            document.getElementById(id).value = '';
+          });
+          M.updateTextFields();
+        } else {
+          throw new Error('error');
         }
-    </script>
+      })
+      .catch(function() {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="material-icons left">send</i>Submit Inquiry';
+        document.getElementById('contact_error').style.display = 'block';
+      });
+    }
+  </script>
 
 </body>
+</html>
 
 
 
